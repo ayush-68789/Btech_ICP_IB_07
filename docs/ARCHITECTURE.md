@@ -1,0 +1,77 @@
+# Architecture and API
+
+## System overview
+
+SolarSense is a React single-page application and an Express API. The client and server live in sibling folders so each can be developed and deployed independently, or built together as one Render web service.
+
+```text
+Browser
+  ├── React + Vite client
+  │     ├── EstimationContext: consumption, target, panel and roof workflow
+  │     ├── Leaflet + Turf.js: roof drawing and area checks
+  │     └── API client: same-origin `/api` requests or `VITE_API_URL`
+  └── Express server
+        ├── /api/v1/auth and /api/v1/admin
+        ├── solar, financial, reports, installer and assistant APIs
+        ├── MongoDB/Mongoose persistence with a limited in-memory fallback
+        └── Groq adapter kept on the server
+```
+
+## Request flow
+
+1. Vite serves the browser application. In the single-service deployment, Express serves `client/dist` after the API and health routes.
+2. The estimation wizard records consumption and coverage goals, sizes a system, checks a roof polygon, selects a panel, and shows financial results.
+3. The client sends API requests through `client/src/services/api.js`. The API base URL is configurable with `VITE_API_URL`.
+4. Express routes validate request bodies where schemas are defined, call controllers, and pass errors to the centralized error handler.
+5. Controllers own request authorization and persistence decisions; shared middleware enforces authentication, trusted origins, role checks, and database availability.
+
+## Authentication and authorization
+
+- Passwords are hashed with bcrypt and stored as `passwordHash`; response serializers omit password fields.
+- Session JWTs are stored in an HttpOnly cookie scoped to `/api/v1`. The browser cannot read the token from JavaScript.
+- `POST /api/v1/auth/register` creates a `CUSTOMER` account. Public registration cannot assign Admin or Sales roles.
+- `POST /api/v1/admin/users` is Admin-only and is the supported API for creating Admin and Sales accounts. The first Admin must be provisioned by an operator using the database; no demo accounts are seeded.
+- Admin and Sales workspace routes are protected in the client and the API. Client route protection is a usability measure; backend middleware remains authoritative.
+- Login and registration are rate limited. Authentication requires MongoDB; the general in-memory data fallback is not used for accounts.
+
+## API surface
+
+| Method | Path | Purpose | Access |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/auth/register` | Register a customer account and start a session | Public, rate limited |
+| `POST` | `/api/v1/auth/login` | Start a session | Public, rate limited |
+| `POST` | `/api/v1/auth/logout` | Clear the session cookie | Public |
+| `GET` | `/api/v1/auth/me` | Return the current safe user profile | Authenticated |
+| `GET` | `/api/v1/admin/users` | List team accounts | Admin |
+| `POST` | `/api/v1/admin/users` | Create an Admin or Sales account | Admin |
+| `GET` | `/api/v1/admin/settings` | Protected placeholder; settings are deferred | Admin |
+| `POST` | `/api/solar/consumption` | Estimate consumption from submitted values | Public |
+| `POST` | `/api/solar/sizing` | Size a system for a target | Public |
+| `POST` | `/api/solar/verify-roof` | Compare usable roof area with requirements | Public |
+| `POST` | `/api/solar/refine-panel` | Recalculate with panel specifications | Public |
+| `GET` | `/api/solar/panels` | Return the panel catalog | Public |
+| `POST` | `/api/financial/calculate` | Calculate savings and payback estimates | Public |
+| `POST` | `/api/assistant/chat` | Ask the solar assistant | Public; Groq is optional |
+| `GET`, `POST` | `/api/reports` | List or save feasibility reports | Public in the current phase |
+| `GET` | `/api/reports/:id` | Fetch a saved report | Public in the current phase |
+| `GET` | `/api/installers` | List active installer listings | Public |
+| `POST` | `/api/installers/quote-request` | Submit a quote request | Public |
+| `GET` | `/api/health` | Health and database mode check | Public |
+
+All API responses use JSON. Request validation and error response conventions are implemented in `server/src/middleware/validateRequest.js` and `server/src/middleware/errorHandler.js`.
+
+## AI integration
+
+The assistant calls Groq from `server/src/services/aiService.js`. `GROQ_API_KEY` must only be set on the server. The client never receives the key. When no key is configured or Groq is unavailable, the service uses its local solar-advisor fallback.
+
+## Main code locations
+
+- `client/src/pages/`: route-level screens
+- `client/src/components/`: estimation, mapping, reports, assistant and installer UI
+- `client/src/context/`: authentication, estimation and language state
+- `server/src/routes/`: HTTP route registration
+- `server/src/controllers/`: API request handling
+- `server/src/models/`: Mongoose data models
+- `server/src/middleware/`: authentication, validation and error handling
+- `server/src/services/`: solar, financial, authentication and AI logic
+- `server/test/`: Node test runner suites
