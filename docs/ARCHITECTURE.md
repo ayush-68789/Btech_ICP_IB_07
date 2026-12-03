@@ -12,7 +12,7 @@ Browser
   │     └── API client: same-origin `/api` requests or `VITE_API_URL`
   └── Express server
         ├── /api/v1/auth and /api/v1/admin
-        ├── solar, financial, reports, installer and assistant APIs
+        ├── solar, financial, reports, installer, community and assistant APIs
         ├── MongoDB/Mongoose persistence with a limited in-memory fallback
         └── Groq adapter kept on the server
 ```
@@ -55,7 +55,7 @@ Browser
 | `GET`, `POST` | `/api/reports` | List or save feasibility reports | Public in the current phase |
 | `GET` | `/api/reports/:id` | Fetch a saved report | Public in the current phase |
 | `GET` | `/api/installers` | List active installer listings | Public |
-| `POST` | `/api/installers/quote-request` | Submit a quote request | Public |
+| `POST` | `/api/installers/quote-request` | Submit a quote request | Public |`r`n| `POST` | `/api/community/enquiries` | Submit a contact enquiry | Public, rate limited |`r`n| `POST` | `/api/community/newsletter` | Subscribe to the newsletter | Public, rate limited |
 | `GET` | `/api/health` | Health and database mode check | Public |
 
 All API responses use JSON. Request validation and error response conventions are implemented in `server/src/middleware/validateRequest.js` and `server/src/middleware/errorHandler.js`.
@@ -75,3 +75,7 @@ The assistant calls Groq from `server/src/services/aiService.js`. `GROQ_API_KEY`
 - `server/src/middleware/`: authentication, validation and error handling
 - `server/src/services/`: solar, financial, authentication and AI logic
 - `server/test/`: Node test runner suites
+
+
+Community form submissions are persisted in MongoDB when configured; the in-memory fallback is temporary and is cleared when the server restarts. Newsletter subscriptions are recorded only; email delivery is not configured in this phase.
+

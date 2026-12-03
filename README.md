@@ -23,7 +23,7 @@ SECURITY.md             Security reporting guidance
 - Satellite imagery, roof polygon drawing, Turf.js area calculation, and roof feasibility checks
 - Savings, payback, loan/EMI, weather, and generation reports
 - Groq-powered solar assistant with a local fallback when Groq is unavailable
-- Installer directory and quote request flow
+- Installer directory and quote request flow`r`n- Company information, solar study articles, and public contact/newsletter forms
 - English and Hindi UI
 - Customer registration and login with bcrypt password hashes, JWT HttpOnly cookies, and Admin/Sales authorization
 
@@ -87,3 +87,4 @@ The default planning model uses an annual yield factor of 1,650 kWh/kW/year and 
 ## Deployment
 
 `render.yaml` provides a single-service setup that builds the client and serves it from Express, plus a commented split-service option. Configure secrets such as `JWT_SECRET`, `MONGODB_URI`, and optional `GROQ_API_KEY` in the deployment platform. Do not commit `.env` files or put server secrets in `VITE_` variables. Follow [the deployment guide](docs/DEPLOYMENT.md) for same-origin and split-origin cookie settings.
+

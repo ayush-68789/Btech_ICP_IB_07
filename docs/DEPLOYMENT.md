@@ -3,7 +3,7 @@
 ## Requirements
 
 - Node.js 20 or later and npm
-- MongoDB for persistent accounts and reports (MongoDB Atlas or local MongoDB)
+- MongoDB for persistent accounts, reports, and community form submissions (MongoDB Atlas or local MongoDB)
 - A Groq API key only if live Groq responses are desired; the assistant has a local fallback
 
 ## Local development
@@ -46,7 +46,7 @@ GROQ_MODEL=llama-3.3-70b-versatile
 
 There are no seeded accounts. Public registration creates a Customer account only. Admin and Sales accounts are created from the Admin workspace after an Admin has been provisioned. The first Admin must be established by a trusted operator in the database; the project does not currently include a bootstrap-admin command. Use a bcrypt hash for `passwordHash`, never a plaintext password.
 
-The server can start in in-memory mode when MongoDB is unavailable, but that mode is temporary and does not support account login/registration. Use a reachable MongoDB instance for authentication, persistent reports, and production deployments. Do not rely on in-memory mode for production data.
+The server can start in in-memory mode when MongoDB is unavailable, but that mode is temporary and does not support account login/registration. Use a reachable MongoDB instance for authentication, persistent reports and community submissions, and production deployments. Do not rely on in-memory mode for production data.
 
 ## Build and checks
 
@@ -73,3 +73,7 @@ The server's `build` script also installs and builds the client. For CI, prefer 
 For the single-service deployment, the browser and API share an origin, so leave `VITE_API_URL` unset and use the default `AUTH_COOKIE_SAME_SITE=lax`. If using the split deployment in `render.yaml`, set the frontend's `VITE_API_URL` to the API origin, list the exact frontend origin in the server's `ALLOWED_ORIGINS`, and use `AUTH_COOKIE_SAME_SITE=none` over HTTPS. The server rejects `SameSite=None` outside production HTTPS.
 
 After deploy, verify `/api/health`, then check login and registration against the configured MongoDB. Environment values and provider keys should be configured as platform secrets and never committed.
+
+
+Contact enquiries and newsletter subscriptions require MongoDB for durable storage. The current newsletter endpoint records subscriptions but does not send confirmation or campaign email.
+
