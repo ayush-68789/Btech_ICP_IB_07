@@ -208,7 +208,7 @@ export default function ConsumptionInput() {
             <span className="block text-xs font-semibold text-slate-500 uppercase tracking-wider">
               {t('monthlySavings')}
             </span>
-            <span className="text-xl sm:text-2xl font-black text-solar-600 mt-0.5">
+            <span className="text-xl sm:text-2xl font-black text-success-600 mt-0.5">
               {formatINR(consumption.estimatedMonthlyBill)}
             </span>
           </div>

@@ -66,7 +66,7 @@ export default function ShareModal({ isOpen, onClose, systemKW = 2.0, annualSavi
           </div>
           <div className="flex justify-between">
             <span className="text-slate-500">Annual Electricity Savings:</span>
-            <span className="font-bold text-solar-600">₹{Number(annualSavings).toLocaleString('en-IN')}/yr</span>
+            <span className="font-bold text-success-600">₹{Number(annualSavings).toLocaleString('en-IN')}/yr</span>
           </div>
           <div className="flex justify-between">
             <span className="text-slate-500">Eligible PM Subsidy:</span>

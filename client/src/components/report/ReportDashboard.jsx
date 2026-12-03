@@ -216,7 +216,7 @@ export default function ReportDashboard() {
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
             {t('annualSavings')}
           </span>
-          <span className="text-2xl sm:text-3xl font-black text-solar-600 mt-1 block">
+          <span className="text-2xl sm:text-3xl font-black text-success-600 mt-1 block">
             {formatINR(financials.savings.annual)}
           </span>
           <p className="text-[11px] text-slate-500 mt-2">
