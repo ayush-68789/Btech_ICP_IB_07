@@ -23,7 +23,8 @@ SECURITY.md             Security reporting guidance
 - Satellite imagery, roof polygon drawing, Turf.js area calculation, and roof feasibility checks
 - Savings, payback, loan/EMI, weather, and generation reports
 - Groq-powered solar assistant with a local fallback when Groq is unavailable
-- Installer directory and quote request flow`r`n- Company information, solar study articles, and public contact/newsletter forms
+- Installer directory and quote request flow
+- Company information, solar study articles, and public contact/newsletter forms
 - English and Hindi UI
 - Customer registration and login with bcrypt password hashes, JWT HttpOnly cookies, and Admin/Sales authorization
 

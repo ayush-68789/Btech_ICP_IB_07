@@ -110,6 +110,7 @@ export function EstimationProvider({ children }) {
   // Final saved report info
   const [activeReportId, setActiveReportId] = useState(null);
   const [savedReports, setSavedReports] = useState([]);
+  const [assistantMessages, setAssistantMessages] = useState([]);
 
   // Initialize presets on first load
   useEffect(() => {
@@ -352,16 +353,15 @@ export function EstimationProvider({ children }) {
   const resetFlow = () => {
     setCurrentStep(1);
     setActiveReportId(null);
+    setAssistantMessages([]);
   };
 
   const nextStep = () => {
     setCurrentStep(prev => Math.min(6, prev + 1));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const prevStep = () => {
     setCurrentStep(prev => Math.max(1, prev - 1));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -383,6 +383,8 @@ export function EstimationProvider({ children }) {
         financials,
         activeReportId,
         savedReports,
+        assistantMessages,
+        setAssistantMessages,
         // Actions
         recalculateFromConsumption,
         updateTargetCoverage,

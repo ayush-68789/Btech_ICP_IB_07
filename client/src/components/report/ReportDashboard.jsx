@@ -45,6 +45,7 @@ export default function ReportDashboard() {
     panelSpec,
     generation,
     financials,
+    activeReportId,
     finalizeReport,
     resetFlow
   } = useEstimation();
@@ -55,7 +56,7 @@ export default function ReportDashboard() {
 
   // Trigger celebration confetti on mount
   useEffect(() => {
-    finalizeReport();
+    if (!activeReportId) finalizeReport();
     confetti({
       particleCount: 80,
       spread: 70,

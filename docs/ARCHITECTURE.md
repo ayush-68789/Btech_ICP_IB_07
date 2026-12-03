@@ -31,7 +31,8 @@ Browser
 - Session JWTs are stored in an HttpOnly cookie scoped to `/api/v1`. The browser cannot read the token from JavaScript.
 - `POST /api/v1/auth/register` creates a `CUSTOMER` account. Public registration cannot assign Admin or Sales roles.
 - `POST /api/v1/admin/users` is Admin-only and is the supported API for creating Admin and Sales accounts. The first Admin must be provisioned by an operator using the database; no demo accounts are seeded.
-- Admin and Sales workspace routes are protected in the client and the API. Client route protection is a usability measure; backend middleware remains authoritative.
+- Only `/`, `/login`, and `/register` are public application pages. All other pages require a signed-in user; Admin and Sales workspaces also enforce their assigned roles.
+- Solar, financial, report, installer, and assistant APIs require an authenticated session. Community enquiry/newsletter forms and the health check remain public. Backend middleware is authoritative; client route protection is an additional access gate.
 - Login and registration are rate limited. Authentication requires MongoDB; the general in-memory data fallback is not used for accounts.
 
 ## API surface
@@ -45,17 +46,19 @@ Browser
 | `GET` | `/api/v1/admin/users` | List team accounts | Admin |
 | `POST` | `/api/v1/admin/users` | Create an Admin or Sales account | Admin |
 | `GET` | `/api/v1/admin/settings` | Protected placeholder; settings are deferred | Admin |
-| `POST` | `/api/solar/consumption` | Estimate consumption from submitted values | Public |
-| `POST` | `/api/solar/sizing` | Size a system for a target | Public |
-| `POST` | `/api/solar/verify-roof` | Compare usable roof area with requirements | Public |
-| `POST` | `/api/solar/refine-panel` | Recalculate with panel specifications | Public |
-| `GET` | `/api/solar/panels` | Return the panel catalog | Public |
-| `POST` | `/api/financial/calculate` | Calculate savings and payback estimates | Public |
-| `POST` | `/api/assistant/chat` | Ask the solar assistant | Public; Groq is optional |
-| `GET`, `POST` | `/api/reports` | List or save feasibility reports | Public in the current phase |
-| `GET` | `/api/reports/:id` | Fetch a saved report | Public in the current phase |
-| `GET` | `/api/installers` | List active installer listings | Public |
-| `POST` | `/api/installers/quote-request` | Submit a quote request | Public |`r`n| `POST` | `/api/community/enquiries` | Submit a contact enquiry | Public, rate limited |`r`n| `POST` | `/api/community/newsletter` | Subscribe to the newsletter | Public, rate limited |
+| `POST` | `/api/solar/consumption` | Estimate consumption from submitted values | Authenticated |
+| `POST` | `/api/solar/sizing` | Size a system for a target | Authenticated |
+| `POST` | `/api/solar/verify-roof` | Compare usable roof area with requirements | Authenticated |
+| `POST` | `/api/solar/refine-panel` | Recalculate with panel specifications | Authenticated |
+| `GET` | `/api/solar/panels` | Return the panel catalog | Authenticated |
+| `POST` | `/api/financial/calculate` | Calculate savings and payback estimates | Authenticated |
+| `POST` | `/api/assistant/chat` | Ask the solar assistant | Authenticated; Groq is optional |
+| `GET`, `POST` | `/api/reports` | List or save feasibility reports | Authenticated |
+| `GET` | `/api/reports/:id` | Fetch a saved report | Authenticated |
+| `GET` | `/api/installers` | List active installer listings | Authenticated |
+| `POST` | `/api/installers/quote-request` | Submit a quote request | Authenticated |
+| `POST` | `/api/community/enquiries` | Submit a contact enquiry | Public, rate limited |
+| `POST` | `/api/community/newsletter` | Subscribe to the newsletter | Public, rate limited |
 | `GET` | `/api/health` | Health and database mode check | Public |
 
 All API responses use JSON. Request validation and error response conventions are implemented in `server/src/middleware/validateRequest.js` and `server/src/middleware/errorHandler.js`.

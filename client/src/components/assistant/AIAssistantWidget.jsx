@@ -102,7 +102,9 @@ export default function AIAssistantWidget() {
     roofVerification,
     panelSpec,
     generation,
-    financials
+    financials,
+    assistantMessages,
+    setAssistantMessages
   } = useEstimation();
 
   const getInitialGreeting = () => {
@@ -111,15 +113,14 @@ export default function AIAssistantWidget() {
     return `Hello! I am your SolarSense AI Consultant.\n\nI've analyzed your **${kw} kW** solar system for your **${units} units/month** demand. Ask me anything about subsidies, savings, net metering, or roof feasibility!`;
   };
 
-  const [messages, setMessages] = useState([
-    {
-      role: 'assistant',
-      text: getInitialGreeting()
-    }
-  ]);
+  const messages = assistantMessages.length ? assistantMessages : [{ role: 'assistant', text: getInitialGreeting() }];
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef(null);
+
+  useEffect(() => {
+    if (!assistantMessages.length) setAssistantMessages(messages);
+  }, [assistantMessages.length, messages, setAssistantMessages]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -130,7 +131,7 @@ export default function AIAssistantWidget() {
   }, [messages, isTyping]);
 
   const handleResetChat = () => {
-    setMessages([
+    setAssistantMessages([
       {
         role: 'assistant',
         text: getInitialGreeting()
@@ -144,7 +145,7 @@ export default function AIAssistantWidget() {
 
     // Add user message to state
     const newMessages = [...messages, { role: 'user', text: query }];
-    setMessages(newMessages);
+    setAssistantMessages(newMessages);
     setInputText('');
     setIsTyping(true);
 
@@ -176,7 +177,7 @@ export default function AIAssistantWidget() {
 
       const replyText = res.message || 'I have analyzed your solar report. Feel free to ask more questions!';
 
-      setMessages(prev => [
+      setAssistantMessages(prev => [
         ...prev,
         {
           role: 'assistant',
@@ -185,7 +186,7 @@ export default function AIAssistantWidget() {
       ]);
     } catch (err) {
       console.error('Chat error:', err);
-      setMessages(prev => [
+      setAssistantMessages(prev => [
         ...prev,
         {
           role: 'assistant',
