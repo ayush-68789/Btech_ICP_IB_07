@@ -1,131 +1,89 @@
-# ☀️ SolarSense: AI-Powered Smart Solar Planning and Feasibility Platform
+# SolarSense
 
-SolarSense is a full-stack web application designed for homeowners to calculate solar panel feasibility using a **consumption-first approach**. 
+SolarSense is a full-stack solar planning and feasibility platform. It sizes a rooftop solar system from electricity consumption and coverage goals, checks the available roof area on a satellite map, and presents estimated financial outcomes. The interface uses a sky-led palette with deep-green primary actions and amber solar highlights.
 
-Instead of traditional "area-first" solar tools that assume the user wants to blindly fill their entire roof, SolarSense sizes the system based on the user's actual electricity offset goals (e.g., 50% vs 100% offset) before verifying physical roof fit on satellite maps with Turf.js.
+## Repository layout
 
----
-
-## 🚀 Key Features & Core Flow
-
-1. **Electricity Demand Input**: Enter monthly/annual units (kWh) or average electricity bill (₹) with dynamic tariff adjustments and residential presets.
-2. **Target Coverage Goal Setting**: Side-by-side comparison of **Full Coverage (100%)**, **Partial Coverage (50%)**, or **Custom Target (%)** showing estimated system size, panels, and cost before selection.
-3. **Consumption-Based System Sizing**: Automatic calculation of required generation (kWh), system capacity (kW), panel count, and clear roof space ($m^2$).
-4. **Satellite Map Roof Verification**: Interactive map with Turf.js polygon calculations to measure clear usable roof space (excluding water tanks and shading) and compare against requirements.
-5. **Panel Specification Selection**: Choose between 330W Poly, 400W Mono, 450W Mono PERC, and 550W Bifacial modules with instant live recalculations.
-6. **Range-Based Financial Analysis**: Honest cost ranges (₹45,000–₹65,000/kW), annual savings, payback period ranges, and 25-year ROI forecasts.
-7. **PM Surya Ghar Loan & EMI Calculator**: Interactive financing calculator modeling concessional PSU bank loans (7.0% p.a.), down payments, and comparing Monthly EMI vs Monthly Solar Savings to prove **Day 1 Cashflow Positivity**.
-8. **1-Click WhatsApp & Email Share Suite**: Share full executive feasibility assessments instantly with friends, family, or contractors.
-9. **Regional Climate & Solar PV Radiation Metrics**: Peak Sun Hours (PSH: 4.8–5.5 hrs/day), 12-month generation distribution curve modeling monsoon dips, and structural load ratings.
-10. **Bilingual Localization (English & हिंदी)**: Seamless one-click language toggle across the entire application.
-11. **Contextual AI Solar Assistant**: Built-in AI chat consultant powered by Groq Chat Completions, with a context-aware local fallback when no key is configured or the provider is unavailable.
-12. **Installer Directory**: Display verified EPC partners added by the platform team, with quote-request forms when listings are available.
-13. **Hardened API Security**: `helmet` CSP/HTTP headers, `express-rate-limit` DDoS defense, and a live MongoDB Atlas database with automated resilient in-memory fallback.
-
----
-
-## 🛠️ Technology Stack
-
-- **Frontend**: React 18, Vite, Tailwind CSS, Lucide Icons, Recharts, Turf.js, Leaflet (Esri World Imagery), Canvas Confetti.
-- **Backend**: Node.js, Express.js, MongoDB Atlas (with automated resilient in-memory fallback), Mongoose, Helmet, Express-Rate-Limit.
-- **AI Layer**: Isolated Groq OpenAI-compatible Chat Completions adapter with a context-aware solar advisor fallback. Configure `GROQ_API_KEY` and optionally `GROQ_MODEL` in `server/.env`; the key is never sent to the browser.
-
----
-
-## 📂 Project Structure
-
-```
-solar-ai-platform/
-├── client/                      # React frontend (Vite)
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── common/          # Shared UI elements
-│   │   │   ├── layout/          # Navbar, Footer, StepWizardBar
-│   │   │   ├── consumption/     # Steps 1, 2, 3: Consumption & Target Sizing
-│   │   │   ├── map/             # Step 4: Turf.js & Satellite Map Roof Check
-│   │   │   ├── panels/          # Step 5: Hardware Spec Selection
-│   │   │   ├── report/          # Step 6: 8 KPI Cards, Recharts, Solar Loan & Weather
-│   │   │   ├── installers/      # Verified EPC Installers & Quote Modal
-│   │   │   └── assistant/       # Context-Aware Solar AI Chatbot
-│   │   ├── pages/
-│   │   │   ├── Home.jsx         # Landing page with value proposition
-│   │   │   └── Estimate.jsx     # Multi-step guided wizard
-│   │   ├── context/
-│   │   │   ├── EstimationContext.jsx
-│   │   │   └── LanguageContext.jsx
-│   │   ├── services/
-│   │   │   └── api.js
-│   │   └── utils/
-│   │       └── formatters.js
-│   └── package.json
-│
-├── server/                      # Node + Express backend
-│   ├── src/
-│   │   ├── config/
-│   │   │   └── db.js            # MongoDB Atlas + In-Memory Fallback
-│   │   ├── models/
-│   │   │   ├── Report.js
-│   │   │   ├── Installer.js
-│   │   │   └── User.js
-│   │   ├── routes/
-│   │   ├── controllers/
-│   │   ├── services/
-│   │   │   ├── solarCalcEngine.js   # Pure formula engine
-│   │   │   ├── costEstimator.js     # Range-based financial engine
-│   │   │   └── aiService.js         # Isolated LLM service
-│   │   └── app.js
-│   ├── server.js
-│   └── package.json
-│
-├── .env.example
-├── .gitignore
-└── README.md
+```text
+client/                 React + Vite application
+server/                 Express API, MongoDB models and tests
+docs/                   Architecture/API and deployment guides
+README.md               Project overview and quick start
+.env.example            Local environment variable template
+render.yaml             Single-service and split-service deployment options
+CONTRIBUTING.md         Contribution workflow
+SECURITY.md             Security reporting guidance
 ```
 
----
+## Features
 
-## 🚦 Getting Started
+- Consumption and electricity-bill based solar estimates with configurable tariffs
+- 50%, 75%, 100%, and custom coverage targets
+- System sizing, generation estimates, panel count, and live panel specification changes
+- Satellite imagery, roof polygon drawing, Turf.js area calculation, and roof feasibility checks
+- Savings, payback, loan/EMI, weather, and generation reports
+- Groq-powered solar assistant with a local fallback when Groq is unavailable
+- Installer directory and quote request flow
+- English and Hindi UI
+- Customer registration and login with bcrypt password hashes, JWT HttpOnly cookies, and Admin/Sales authorization
 
-### 1. Backend Setup
+Estimates are planning guidance. Site conditions, utility tariffs, local rules, equipment, and installer quotes should be confirmed before purchase or installation.
 
-```bash
-cd server
-npm install
-npm run dev
-```
-Before starting, create `server/.env` from the root `.env.example` and set a private `JWT_SECRET` of at least 32 characters. A reachable MongoDB is required for team authentication. Set `GROQ_API_KEY` in `server/.env` to enable Groq responses; otherwise the local solar advisor continues to work.
-The server will start on **http://localhost:5000**.
+## Quick start
 
-### 2. Frontend Setup
+Requirements: Node.js 20+ and npm. MongoDB is needed for persistent accounts and reports.
 
-In a new terminal window:
+1. Configure the API environment:
+
+   ```powershell
+   cd server
+   npm install
+   Copy-Item ..\.env.example .env
+   ```
+
+2. Edit `server/.env`. Set a private `JWT_SECRET` of at least 32 characters and a reachable `MONGODB_URI`. `GROQ_API_KEY` is optional and must stay server-side.
+
+3. Start the API:
+
+   ```powershell
+   npm run dev
+   ```
+
+4. In a second terminal, install and start the web app:
+
+   ```powershell
+   cd client
+   npm install
+   npm run dev
+   ```
+
+Open `http://localhost:5173`. Vite forwards `/api` requests to the API at `http://localhost:5000`.
+
+## Accounts
+
+There are no demo or seeded accounts. Public registration creates a Customer account; it cannot grant Admin or Sales privileges. Admins can create team accounts from the protected Admin workspace. A trusted operator must provision the first Admin account in MongoDB; this repository does not currently include an initial-admin setup command. See [the deployment guide](docs/DEPLOYMENT.md) for account and environment details.
+
+## Documentation
+
+- [Architecture, access rules, and API reference](docs/ARCHITECTURE.md)
+- [Local setup, environment, testing, and deployment](docs/DEPLOYMENT.md)
+- [Contribution guidelines](CONTRIBUTING.md)
+- [Security reporting](SECURITY.md)
+
+## Build and tests
+
 ```bash
 cd client
-npm install
-npm run dev
+npm run build
+
+cd ../server
+npm test
 ```
-The client will start on **http://localhost:5173**.
 
-### Team authentication (Phase 2)
+## Solar sizing assumptions
 
-1. Copy the root `.env.example` to `server/.env` and set a private `JWT_SECRET`. Do not commit `.env`.
-2. Set `MONGODB_URI` to a reachable MongoDB database. Registration and login require persistent MongoDB; there are no preloaded accounts or demo installers.
-3. From `server/`, run `npm install`, then `npm run dev`.
-4. Open `/login` and choose **Create account** to register a customer account. Public registration cannot create Admin or Sales users. An administrator account must be provisioned by the database operator or an existing Admin.
+The default planning model uses an annual yield factor of 1,650 kWh/kW/year and a system performance ratio of 80%. Roof space and financial values are estimates. See the sizing and financial services under `server/src/services/` for the calculation logic and defaults.
 
-Auth endpoints are `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, and `GET /api/v1/auth/me`. Public registration creates a `CUSTOMER` account, hashes its password, and signs it in. Session JWTs are held only in an HttpOnly cookie; production cookies are Secure. For split-site production deployments, configure an exact `ALLOWED_ORIGINS` list and `AUTH_COOKIE_SAME_SITE=none` over HTTPS.
+## Deployment
 
-Admin-only user endpoints are `GET` and `POST /api/v1/admin/users`. `GET /api/v1/admin/settings` is role-protected but returns `501` because settings are outside Phase 2. The `/admin` and `/sales` routes are protected in the client and independently enforced by the API. The Sales lead query-scope helper is groundwork for the later CRM; no CRM endpoints or lead UI are included in this phase.
-
----
-
-## 📐 Formulas & Constants
-
-- **Annual Irradiance Factor**: 1,650 kWh/kW/year
-- **System Performance Ratio**: 80% (0.80)
-- **Turnkey Cost per kW**: ₹45,000 to ₹65,000 / kW
-- **Roof Space Footprint**: ~1.90 m² / 400W panel
-- **Required Generation (kWh/yr)** = $\text{Annual Consumption (kWh)} \times \text{Target Coverage (\%)} $
-- **Required System Size (kW)** = $\frac{\text{Required Generation (kWh)}}{\text{Irradiance} \times \text{Performance Ratio}}$
-- **Payback (Years, Range)** = $\frac{\text{Installation Cost Range}}{\text{Annual Electricity Savings}}$
-
+`render.yaml` provides a single-service setup that builds the client and serves it from Express, plus a commented split-service option. Configure secrets such as `JWT_SECRET`, `MONGODB_URI`, and optional `GROQ_API_KEY` in the deployment platform. Do not commit `.env` files or put server secrets in `VITE_` variables. Follow [the deployment guide](docs/DEPLOYMENT.md) for same-origin and split-origin cookie settings.

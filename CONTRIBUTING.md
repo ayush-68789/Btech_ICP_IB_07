@@ -1,104 +1,35 @@
 # Contributing to SolarSense
 
-Thanks for your interest in contributing to SolarSense. We welcome improvements, bug fixes, feature ideas, and documentation updates.
+Thanks for helping improve SolarSense. The repository has two applications: `client/` (React + Vite) and `server/` (Express + MongoDB), with project documentation under `docs/`.
 
-## Getting Started
+## Set up locally
 
-1. Fork the repository.
-2. Clone your fork locally.
-3. Create a feature branch from `main`.
-4. Install dependencies for both the frontend and backend.
+Follow the [development and deployment guide](docs/DEPLOYMENT.md) to configure Node.js, environment variables, MongoDB, and both applications.
 
-### Frontend
+## Branch and commit
 
-```bash
-cd client
-npm install
-npm run dev
-```
-
-### Backend
+Create a descriptive feature branch from `main`, for example:
 
 ```bash
-cd server
-npm install
-npm run dev
+git switch -c feat/roof-assessment-improvements
 ```
 
-## Project Structure
-
-```text
-client/        # React + Vite frontend
-server/        # Express.js backend
-README.md      # Project overview
-CONTRIBUTING.md
-```
-
-## Contribution Guidelines
-
-- Keep changes focused and relevant to a single issue or feature.
-- Follow the existing project coding style and structure.
-- Write clear commit messages.
-- Update documentation when changing behavior, setup steps, or environment variables.
-- Test your changes before submitting a pull request.
-
-## Branching
-
-Use descriptive branch names such as:
+Use concise commits describing the change:
 
 ```bash
-git checkout -b feature/solar-calculator-improvement
-git checkout -b fix/auth-flow-bug
-git checkout -b docs/setup-guide
+git commit -m "Fix roof area calculation for narrow polygons"
 ```
 
-## Commit Messages
+## Before opening a pull request
 
-Use clear and concise commit messages:
+- Run `npm run build` in `client/` for frontend changes.
+- Run `npm test` in `server/` for backend changes.
+- Update documentation when behavior, setup, API contracts, or environment variables change.
+- Keep credentials, `.env` files, database dumps, dependency folders, and build artifacts out of commits.
+- Describe the behavior changed and the checks you ran in the pull request.
 
-```bash
-git commit -m "Add roof verification map improvements"
-git commit -m "Fix solar savings calculation edge case"
-git commit -m "Update README setup instructions"
-```
+## Pull requests
 
-## Pull Request Process
+Open a pull request against `main`. Keep the change focused, explain how to verify it, and include screenshots for visible UI changes where useful. Link any related issue and respond to review feedback.
 
-1. Push your branch to your fork.
-2. Open a pull request against the main repository.
-3. Include a clear description of:
-   - what changed
-   - why it changed
-   - how it was tested
-4. Link related issues if applicable.
-5. Address review comments before merging.
-
-## Reporting Bugs
-
-Please include:
-
-- a short summary of the bug
-- steps to reproduce
-- expected behavior
-- actual behavior
-- screenshots if helpful
-- relevant environment details
-
-## Feature Requests
-
-Feature requests are welcome. Please describe:
-
-- the problem being solved
-- the proposed solution
-- any alternatives considered
-- expected user impact
-
-## Code of Conduct
-
-Please be respectful and constructive in all interactions. We aim to maintain a welcoming environment for everyone.
-
-## Questions
-
-If you are unsure about anything, open an issue or ask in the discussion section before making large changes.
-
-Thank you for contributing to SolarSense!
+For security-sensitive reports, follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
