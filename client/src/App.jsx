@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { ArrowRight, ShieldAlert } from 'lucide-react';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import { EstimationProvider } from './context/EstimationContext';
+import { EstimationProvider, useEstimation } from './context/EstimationContext';
 import { LanguageProvider } from './context/LanguageContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -26,6 +26,7 @@ const PAGE_PATHS = {
   contact: '/contact',
   studies: '/studies',
   login: '/login',
+  register: '/register',
   admin: '/admin',
   sales: '/sales',
 };
@@ -68,6 +69,7 @@ function AccessDenied({ currentRole, onContinue }) {
 
 function AppContent() {
   const { user, isLoading } = useAuth();
+  const { recalculateFromConsumption } = useEstimation();
   const [activePage, setActivePage] = useState(getPageFromPath);
 
   const navigateTo = (page, { replace = false, slug } = {}) => {
@@ -89,33 +91,70 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    if (isLoading || activePage !== 'login' || !user) return;
-    navigateTo(getWorkspaceForRole(user.role), { replace: true });
+    if (isLoading) return;
+    const isPublicPage = activePage === 'home' || activePage === 'login' || activePage === 'register';
+    if (!user && !isPublicPage) {
+      window.sessionStorage.setItem('solarsense:returnAfterLogin', `${window.location.pathname}${window.location.search}`);
+      navigateTo('login', { replace: true });
+      return;
+    }
+    if (user && (activePage === 'login' || activePage === 'register')) {
+      navigateTo(getWorkspaceForRole(user.role), { replace: true });
+    }
   }, [activePage, isLoading, user]);
 
+  useEffect(() => {
+    if (!user || activePage !== 'estimate') return;
+    const pendingBill = Number(window.sessionStorage.getItem('solarsense:pendingMonthlyBill'));
+    if (!Number.isFinite(pendingBill) || pendingBill <= 0) return;
+    window.sessionStorage.removeItem('solarsense:pendingMonthlyBill');
+    const monthlyUnits = Math.max(1, Math.round(pendingBill / 8));
+    recalculateFromConsumption('monthly_units', monthlyUnits, 8);
+  }, [activePage, recalculateFromConsumption, user]);
+
   const isPrivatePage = activePage === 'admin' || activePage === 'sales';
+  const isPublicPage = activePage === 'home' || activePage === 'login' || activePage === 'register';
+  const canViewProtectedPage = !isLoading && Boolean(user);
   const requiredRole = activePage === 'admin' ? 'ADMIN' : 'SALES';
   const ownWorkspace = getWorkspaceForRole(user?.role);
   const activeStudySlug = activePage === 'study' ? getStudySlugFromPath() : '';
+
+  const handleLoginSuccess = (authenticatedUser) => {
+    const roleWorkspace = getWorkspaceForRole(authenticatedUser.role);
+    const returnPath = window.sessionStorage.getItem('solarsense:returnAfterLogin');
+    window.sessionStorage.removeItem('solarsense:returnAfterLogin');
+    if (authenticatedUser.role === 'CUSTOMER' && returnPath && returnPath !== '/login' && returnPath !== '/register' && returnPath !== '/admin' && returnPath !== '/sales') {
+      window.history.replaceState({}, '', returnPath);
+      setActivePage(getPageFromPath());
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    navigateTo(roleWorkspace, { replace: true });
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-[#E0F2FE] font-sans text-slate-900 selection:bg-emerald-500 selection:text-white">
       {!isPrivatePage && <Navbar activePage={activePage} setActivePage={navigateTo} />}
       <div className="flex-1">
-        {activePage === 'home' && <Home onStartEstimate={() => navigateTo('estimate')} onExploreBrands={() => navigateTo('brands')} />}
-        {activePage === 'login' && <LoginPage onLoginSuccess={(authenticatedUser) => navigateTo(getWorkspaceForRole(authenticatedUser.role), { replace: true })} onBackHome={() => navigateTo('home')} />}
-        {isPrivatePage && isLoading && <LoadingWorkspace />}
-        {isPrivatePage && !isLoading && !user && <LoginPage onLoginSuccess={(authenticatedUser) => navigateTo(getWorkspaceForRole(authenticatedUser.role), { replace: true })} onBackHome={() => navigateTo('home')} />}
+        {(activePage === 'login' || activePage === 'register') && <LoginPage initialMode={activePage === 'register' ? 'register' : 'login'} onModeChange={(mode) => navigateTo(mode)} onLoginSuccess={handleLoginSuccess} onBackHome={() => navigateTo('home')} />}
+        {!isPublicPage && isLoading && <LoadingWorkspace />}
         {isPrivatePage && !isLoading && user && user.role !== requiredRole && <AccessDenied currentRole={user.role} onContinue={() => navigateTo(ownWorkspace, { replace: true })} />}
         {isPrivatePage && !isLoading && user && user.role === requiredRole && <TeamDashboard role={requiredRole} onLogout={() => navigateTo('login', { replace: true })} />}
         <Suspense fallback={<LoadingWorkspace />}>
-          {activePage === 'estimate' && <Estimate />}
-          {activePage === 'report' && <ReportPage />}
-          {activePage === 'brands' && <TopBrands onStartEstimate={() => navigateTo('estimate')} />}
-          {activePage === 'about' && <About onNavigate={navigateTo} onStartEstimate={() => navigateTo('estimate')} />}
-          {activePage === 'contact' && <Contact onStartEstimate={() => navigateTo('estimate')} />}
-          {activePage === 'studies' && <Studies onNavigate={navigateTo} />}
-          {activePage === 'study' && <SolarStudyPage slug={activeStudySlug} onNavigate={navigateTo} onStartEstimate={() => navigateTo('estimate')} />}
+          {(isPublicPage || canViewProtectedPage) && <>
+            {activePage === 'home' && <Home onStartEstimate={(monthlyBill) => {
+              if (monthlyBill) window.sessionStorage.setItem('solarsense:pendingMonthlyBill', String(monthlyBill));
+              else window.sessionStorage.removeItem('solarsense:pendingMonthlyBill');
+              navigateTo('estimate');
+            }} onExploreBrands={() => navigateTo('brands')} />}
+            {activePage === 'estimate' && <Estimate />}
+            {activePage === 'report' && <ReportPage />}
+            {activePage === 'brands' && <TopBrands onStartEstimate={() => navigateTo('estimate')} />}
+            {activePage === 'about' && <About onNavigate={navigateTo} onStartEstimate={() => navigateTo('estimate')} />}
+            {activePage === 'contact' && <Contact onStartEstimate={() => navigateTo('estimate')} />}
+            {activePage === 'studies' && <Studies onNavigate={navigateTo} />}
+            {activePage === 'study' && <SolarStudyPage slug={activeStudySlug} onNavigate={navigateTo} onStartEstimate={() => navigateTo('estimate')} />}
+          </>}
         </Suspense>
       </div>
       {!isPrivatePage && <Footer onNavigate={navigateTo} />}
