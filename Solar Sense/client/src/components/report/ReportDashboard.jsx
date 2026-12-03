@@ -216,7 +216,7 @@ export default function ReportDashboard() {
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
             {t('annualSavings')}
           </span>
-          <span className="text-2xl sm:text-3xl font-black text-emerald-600 mt-1 block">
+          <span className="text-2xl sm:text-3xl font-black text-solar-600 mt-1 block">
             {formatINR(financials.savings.annual)}
           </span>
           <p className="text-[11px] text-slate-500 mt-2">
@@ -306,12 +306,12 @@ export default function ReportDashboard() {
             <AreaChart data={chartData} margin={{ top: 10, right: 30, left: 10, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorNoSolar" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#f43f5e" stopOpacity={0.25} />
-                  <stop offset="95%" stopColor="#f43f5e" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="var(--brand-sun)" stopOpacity={0.25} />
+                  <stop offset="95%" stopColor="var(--brand-sun)" stopOpacity={0.0} />
                 </linearGradient>
                 <linearGradient id="colorWithSolar" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.35} />
-                  <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="var(--brand-success)" stopOpacity={0.35} />
+                  <stop offset="95%" stopColor="var(--brand-success)" stopOpacity={0.0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
@@ -349,7 +349,7 @@ export default function ReportDashboard() {
               <Area
                 type="monotone"
                 dataKey="cumulativeWithoutSolarSpend"
-                stroke="#f43f5e"
+                stroke="var(--brand-sun)"
                 strokeWidth={3}
                 fillOpacity={1}
                 fill="url(#colorNoSolar)"
@@ -357,7 +357,7 @@ export default function ReportDashboard() {
               <Area
                 type="monotone"
                 dataKey="cumulativeSpendWithSolar"
-                stroke="#10b981"
+                stroke="var(--brand-success)"
                 strokeWidth={3}
                 fillOpacity={1}
                 fill="url(#colorWithSolar)"

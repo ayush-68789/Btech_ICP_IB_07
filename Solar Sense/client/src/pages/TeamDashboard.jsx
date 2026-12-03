@@ -98,7 +98,7 @@ export default function TeamDashboard({ role, onLogout }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f7f1]">
+    <div className="min-h-screen bg-sky-100">
       <DashboardHeader user={user} onLogout={signOut} roleLabel={isAdmin ? 'Admin' : 'Sales'} />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-7 sm:py-10">
         <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-emerald-800">{isAdmin ? 'Platform administration' : 'Sales team'}</p><h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{isAdmin ? 'Admin dashboard' : 'Sales dashboard'}</h1><p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500">{isAdmin ? 'Manage team access and prepare the operational workspace.' : `Welcome back, ${user.name}. Your protected workspace is ready.`}</p></div><span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-2 text-[10px] font-semibold text-emerald-800"><Activity size={14} /> Signed in as {role}</span></div>

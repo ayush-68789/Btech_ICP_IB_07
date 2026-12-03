@@ -33,7 +33,7 @@ export default function LoginPage({ onLoginSuccess, onBackHome }) {
   };
 
   return (
-    <main className="min-h-[72vh] bg-[#f5f7f1] px-4 py-12 sm:py-20 grid place-items-center">
+    <main className="min-h-[72vh] bg-sky-100 px-4 py-12 sm:py-20 grid place-items-center">
       <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-9">
         <div className="mb-7 flex items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-800 text-white"><Sun size={22} /></span>
