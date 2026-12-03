@@ -12,12 +12,19 @@ import TeamDashboard from './pages/TeamDashboard';
 const Estimate = lazy(() => import('./pages/Estimate'));
 const ReportPage = lazy(() => import('./pages/Report'));
 const TopBrands = lazy(() => import('./pages/TopBrands'));
+const About = lazy(() => import('./pages/About'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Studies = lazy(() => import('./pages/Studies'));
+const SolarStudyPage = lazy(() => import('./pages/SolarStudyPage'));
 
 const PAGE_PATHS = {
   home: '/',
   estimate: '/estimate',
   report: '/report',
   brands: '/brands',
+  about: '/about',
+  contact: '/contact',
+  studies: '/studies',
   login: '/login',
   admin: '/admin',
   sales: '/sales',
@@ -26,7 +33,14 @@ const PAGE_PATHS = {
 const PATH_PAGES = Object.fromEntries(Object.entries(PAGE_PATHS).map(([page, path]) => [path, page]));
 
 function getPageFromPath() {
-  return PATH_PAGES[window.location.pathname.replace(/\/$/, '') || '/'] || 'home';
+  const path = window.location.pathname.replace(/\/$/, '') || '/';
+  if (path.startsWith('/studies/')) return 'study';
+  return PATH_PAGES[path] || 'home';
+}
+
+function getStudySlugFromPath() {
+  const match = window.location.pathname.match(/^\/studies\/([^/]+)\/?$/);
+  return match ? decodeURIComponent(match[1]) : '';
 }
 
 function getWorkspaceForRole(role) {
@@ -56,8 +70,10 @@ function AppContent() {
   const { user, isLoading } = useAuth();
   const [activePage, setActivePage] = useState(getPageFromPath);
 
-  const navigateTo = (page, { replace = false } = {}) => {
-    const path = PAGE_PATHS[page] || PAGE_PATHS.home;
+  const navigateTo = (page, { replace = false, slug } = {}) => {
+    const path = page === 'study' && slug
+      ? `/studies/${encodeURIComponent(slug)}`
+      : (PAGE_PATHS[page] || PAGE_PATHS.home);
     if (window.location.pathname !== path) {
       if (replace) window.history.replaceState({}, '', path);
       else window.history.pushState({}, '', path);
@@ -80,6 +96,7 @@ function AppContent() {
   const isPrivatePage = activePage === 'admin' || activePage === 'sales';
   const requiredRole = activePage === 'admin' ? 'ADMIN' : 'SALES';
   const ownWorkspace = getWorkspaceForRole(user?.role);
+  const activeStudySlug = activePage === 'study' ? getStudySlugFromPath() : '';
 
   return (
     <div className="flex min-h-screen flex-col bg-[#E0F2FE] font-sans text-slate-900 selection:bg-emerald-500 selection:text-white">
@@ -95,6 +112,10 @@ function AppContent() {
           {activePage === 'estimate' && <Estimate />}
           {activePage === 'report' && <ReportPage />}
           {activePage === 'brands' && <TopBrands onStartEstimate={() => navigateTo('estimate')} />}
+          {activePage === 'about' && <About onNavigate={navigateTo} onStartEstimate={() => navigateTo('estimate')} />}
+          {activePage === 'contact' && <Contact onStartEstimate={() => navigateTo('estimate')} />}
+          {activePage === 'studies' && <Studies onNavigate={navigateTo} />}
+          {activePage === 'study' && <SolarStudyPage slug={activeStudySlug} onNavigate={navigateTo} onStartEstimate={() => navigateTo('estimate')} />}
         </Suspense>
       </div>
       {!isPrivatePage && <Footer onNavigate={navigateTo} />}

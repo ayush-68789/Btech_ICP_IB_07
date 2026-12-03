@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Sun, Sparkles, Globe, Award, Home as HomeIcon, Compass, Menu, X, FileText, LockKeyhole, LogOut } from 'lucide-react';
+import { Sun, Sparkles, Globe, Award, Home as HomeIcon, Compass, Menu, X, FileText, LockKeyhole, LogOut, Info, Mail } from 'lucide-react';
 import { useEstimation } from '../../context/EstimationContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAuth } from '../../context/AuthContext';
@@ -51,15 +51,18 @@ export default function Navbar({ activePage, setActivePage }) {
     { key: 'estimate', label: t('startEstimation'), icon: Sparkles, active: isEstimateActive, action: goEstimate },
     { key: 'brands', label: t('navBrands'), icon: Award, active: activePage === 'brands', action: () => go('brands') },
     { key: 'how-it-works', label: t('howItWorks'), icon: Compass, active: false, action: goHowItWorks },
+    { key: 'about', label: 'About', icon: Info, active: activePage === 'about', action: () => go('about') },
+    { key: 'studies', label: 'Studies', icon: FileText, active: activePage === 'studies' || activePage === 'study', action: () => go('studies') },
+    { key: 'contact', label: 'Contact', icon: Mail, active: activePage === 'contact', action: () => go('contact') },
     ...(!user ? [{ key: 'portal', label: 'Sign in / Register', icon: LockKeyhole, active: isPortalActive, action: () => go('login') }] : []),
   ];
 
   return (
-    <header className={`sticky top-0 z-40 w-full border-b bg-white/90 backdrop-blur-md transition-shadow ${scrolled ? 'border-slate-200 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.25)]' : 'border-slate-200/80'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20 gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-2">
-          <button type="button" onClick={goHome} aria-label="SolarSense - go to home" className="flex items-center gap-2.5 sm:gap-3 cursor-pointer group select-none shrink-0 justify-self-start rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition-transform duration-200 shrink-0">
+    <header className={`s2-navbar sticky top-0 z-40 w-full border-b bg-white/90 backdrop-blur-md transition-shadow ${scrolled ? 'border-slate-200 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.25)]' : 'border-slate-200/80'}`}>
+      <div className="s2-navbar-wrap max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="s2-navbar-inner flex items-center justify-between h-16 sm:h-20 gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-2">
+          <button type="button" onClick={goHome} aria-label="SolarSense - go to home" className="s2-brand flex items-center gap-2.5 sm:gap-3 cursor-pointer group select-none shrink-0 justify-self-start rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+            <div className="s2-brand-mark w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition-transform duration-200 shrink-0">
               <Sun className="w-6 h-6 text-white animate-spin-slow" />
             </div>
             <div className="hidden sm:block leading-tight text-left">
@@ -70,7 +73,7 @@ export default function Navbar({ activePage, setActivePage }) {
               <p className="text-[11px] text-slate-500 font-medium hidden xl:block whitespace-nowrap">{t('brandSub')}</p>
             </div>
           </button>
-          <nav aria-label="Primary" className="hidden lg:flex items-center justify-center gap-1 lg:gap-1.5">
+          <nav aria-label="Primary" className="hidden 2xl:flex items-center justify-center gap-1 lg:gap-1.5">
             {navItems.map((item) => (
               <button key={item.key} type="button" onClick={item.action} aria-current={item.active ? 'page' : undefined} className={navLinkClass(item.active)}>
                 <item.icon className={`w-4 h-4 shrink-0 ${item.active ? 'text-emerald-600' : 'text-slate-400'}`} />
@@ -89,14 +92,14 @@ export default function Navbar({ activePage, setActivePage }) {
               <span className="hidden sm:inline" aria-hidden="true">→</span>
             </button>
             {user && <button onClick={signOut} type="button" className="hidden sm:flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100" aria-label="Sign out"><LogOut size={14} /> Sign out</button>}
-            <button onClick={() => setMobileOpen((o) => !o)} type="button" aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileOpen} aria-controls="mobile-nav-menu" className="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+            <button onClick={() => setMobileOpen((o) => !o)} type="button" aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileOpen} aria-controls="mobile-nav-menu" className="2xl:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
       {mobileOpen && (
-        <div id="mobile-nav-menu" className="lg:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md shadow-lg animate-fade-in">
+        <div id="mobile-nav-menu" className="2xl:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md shadow-lg animate-fade-in">
           <nav aria-label="Mobile" className="max-w-7xl mx-auto px-4 py-3 space-y-1">
             {navItems.map((item) => (
               <button key={item.key} type="button" onClick={item.action} aria-current={item.active ? 'page' : undefined} className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${item.active ? 'bg-emerald-50 text-emerald-700' : 'text-slate-700 hover:bg-slate-100'}`}>

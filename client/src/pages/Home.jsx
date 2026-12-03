@@ -1,15 +1,20 @@
 import React, { useState } from 'react';
 import {
-  ArrowRight, ArrowUpRight, BadgeCheck, BatteryCharging, Building2, Calculator,
-  Check, ChevronDown, CircleHelp, Home as HomeIcon, IndianRupee, MapPin,
-  MoveUpRight, ShieldCheck, Sun, Trees, Zap
+  ArrowDown, ArrowRight, ArrowUpRight, BatteryCharging, Building2, Check,
+  ChevronDown, CircleHelp, Home as HomeIcon, MapPin, ShieldCheck, Sun, Zap,
 } from 'lucide-react';
 import { useEstimation } from '../context/EstimationContext';
 
 const services = [
-  { icon: HomeIcon, title: 'Homes & rooftops', text: 'Right-sized systems for your monthly use, roof and budget.' },
-  { icon: Building2, title: 'Commercial spaces', text: 'Practical solar planning for offices, retail and institutions.' },
-  { icon: BatteryCharging, title: 'Energy storage', text: 'Explore backup options for the loads that matter to you.' },
+  { icon: HomeIcon, number: '01', title: 'For your home', text: 'A roof-first plan shaped around your household’s energy use.' },
+  { icon: Building2, number: '02', title: 'For your business', text: 'A clear starting point for offices, shops and institutions.' },
+  { icon: BatteryCharging, number: '03', title: 'Add storage', text: 'Explore backup options for the energy you need after sunset.' },
+];
+
+const steps = [
+  { number: '01', title: 'Find your roof', text: 'Search your address and mark the usable roof area on the map.' },
+  { number: '02', title: 'Shape your plan', text: 'Use your bill or monthly units to size an early system estimate.' },
+  { number: '03', title: 'Review the details', text: 'See the cost range, assumptions and next steps in one place.' },
 ];
 
 const faqs = [
@@ -19,33 +24,23 @@ const faqs = [
   ['What happens after I request a quote?', 'A solar advisor can review your requirements and coordinate a site assessment. You can also use the estimate without submitting contact details.'],
 ];
 
-function RoofPreview() {
+function RoofIllustration() {
   return (
-    <div className="ss-preview" aria-label="Illustrative solar planning dashboard preview">
-      <div className="ss-preview-top">
-        <div className="ss-window-dots"><i /><i /><i /></div>
-        <span className="ss-preview-address"><span className="ss-live-dot" /> ROOF STUDY <span>·</span> SAMPLE VIEW</span>
-        <span className="ss-preview-menu">•••</span>
+    <div className="s2-scene" aria-label="Illustration of a home roof ready for a solar plan" role="img">
+      <div className="s2-scene-orbit s2-scene-orbit-a" />
+      <div className="s2-scene-orbit s2-scene-orbit-b" />
+      <div className="s2-scene-sun"><Sun size={23} strokeWidth={1.6} /></div>
+      <div className="s2-scene-hill s2-scene-hill-back" />
+      <div className="s2-scene-hill s2-scene-hill-front" />
+      <div className="s2-house">
+        <div className="s2-house-roof"><div className="s2-panels">{Array.from({ length: 12 }, (_, i) => <i key={i} />)}</div></div>
+        <div className="s2-house-body"><div className="s2-window" /><div className="s2-door" /><div className="s2-window s2-window-right" /></div>
       </div>
-      <div className="ss-preview-body">
-        <div className="ss-preview-map">
-          <div className="ss-map-label"><MapPin size={13} /> Sample roof layout</div>
-          <div className="ss-map-grid" />
-          <div className="ss-roof-shape">
-            {Array.from({ length: 12 }, (_, index) => <span key={index} />)}
-          </div>
-          <div className="ss-map-scale">N ↑</div>
-        </div>
-        <div className="ss-preview-side">
-          <span className="ss-eyebrow">YOUR ROOF, AT A GLANCE</span>
-          <h3>Start with what your home needs.</h3>
-          <p>Outline a roof and compare an early solar plan to your electricity use.</p>
-          <div className="ss-plan-line"><span><Sun size={14} /> System sizing</span><b>Usage-led</b></div>
-          <div className="ss-plan-line"><span><IndianRupee size={14} /> Cost view</span><b>Range shown</b></div>
-          <div className="ss-plan-line"><span><ShieldCheck size={14} /> Next step</span><b>Site survey</b></div>
-          <div className="ss-preview-note"><CircleHelp size={14} /> Illustrative only. Actual production and cost depend on your site.</div>
-        </div>
-      </div>
+      <div className="s2-tree s2-tree-left"><i /><b /></div>
+      <div className="s2-tree s2-tree-right"><i /><b /></div>
+      <div className="s2-scene-chip s2-chip-top"><span><MapPin size={14} /></span><div><b>Roof study</b><small>Illustrative preview</small></div></div>
+      <div className="s2-scene-chip s2-chip-bottom"><span><Zap size={15} /></span><div><b>Usage-led plan</b><small>Built around your home</small></div></div>
+      <div className="s2-scene-caption">A clearer first step toward solar <ArrowUpRight size={14} /></div>
     </div>
   );
 }
@@ -65,67 +60,80 @@ export default function Home({ onStartEstimate, onExploreBrands }) {
   };
 
   return (
-    <main className="ss-home">
-      <section className="ss-hero">
-        <div className="ss-hero-glow" />
-        <div className="ss-wrap ss-hero-grid">
-          <div className="ss-hero-copy">
-            <div className="ss-kicker"><span className="ss-kicker-icon"><Sun size={14} /></span> SOLAR, PLANNED AROUND YOU</div>
-            <h1>Make your roof<br />work <em>smarter.</em></h1>
-            <p className="ss-hero-lede">Get a clear first look at solar for your home. Map your roof, size a system around your usage and understand the numbers before you speak with an installer.</p>
-            <div className="ss-hero-actions">
-              <button className="ss-button ss-button-dark" onClick={() => startEstimate()} type="button">Map my roof <ArrowRight size={17} /></button>
-              <a className="ss-text-link" href="#how-it-works">See how it works <MoveUpRight size={15} /></a>
+    <main className="s2-home">
+      <section className="s2-hero">
+        <div className="s2-hero-noise" aria-hidden="true" />
+        <div className="s2-wrap s2-hero-grid">
+          <div className="s2-hero-copy">
+            <div className="s2-eyebrow s2-eyebrow-light"><span className="s2-pulse" /> ROOFTOP SOLAR, MADE CLEAR</div>
+            <h1>Your roof<br />has a <em>brighter</em><br />next chapter.</h1>
+            <p>See what solar could look like for your home. Map your roof, explore a plan around your electricity use, and understand the numbers before you decide.</p>
+            <div className="s2-hero-actions">
+              <button className="s2-button s2-button-lime" onClick={() => startEstimate()} type="button">Start your roof check <ArrowRight size={17} /></button>
+              <a href="#s2-process" className="s2-hero-link">Explore the process <ArrowDown size={15} /></a>
             </div>
-            <div className="ss-trust-line"><span><Check size={14} /> No-cost first estimate</span><span><Check size={14} /> No commitment</span><span><Check size={14} /> Your assumptions, visible</span></div>
+            <div className="s2-hero-note"><ShieldCheck size={16} /> Free to explore <i /> No commitment <i /> Assumptions shown</div>
           </div>
-          <div className="ss-hero-visual">
-            <div className="ss-visual-orbit ss-orbit-one" /><div className="ss-visual-orbit ss-orbit-two" />
-            <div className="ss-sun-disc"><Sun size={21} /></div>
-            <RoofPreview />
-            <div className="ss-floating-tag"><span className="ss-tag-icon"><Zap size={15} /></span><span><b>Usage first</b><small>Fit the plan to your home</small></span></div>
-            <div className="ss-floating-tag ss-tag-bottom"><span className="ss-tag-icon ss-tag-leaf"><Trees size={15} /></span><span><b>Clear estimates</b><small>Review before you decide</small></span></div>
-          </div>
+          <div className="s2-hero-art"><RoofIllustration /></div>
         </div>
-        <div className="ss-wrap ss-proof-strip"><span>PLAN WITH CLARITY</span><i /><span>UNDERSTAND THE FIT</span><i /><span>CHOOSE YOUR NEXT STEP</span></div>
+        <div className="s2-wrap s2-hero-bottom"><span>LESS GUESSWORK</span><b /> <span>MORE CLARITY</span><b /> <span>YOUR NEXT STEP</span><span className="s2-hero-scroll">SCROLL TO EXPLORE <ArrowDown size={13} /></span></div>
       </section>
 
-      <section className="ss-intro-section" id="how-it-works">
-        <div className="ss-wrap">
-          <div className="ss-section-heading"><span className="ss-overline">A BETTER STARTING POINT</span><h2>Good solar decisions begin<br className="desktop-only" /> with better information.</h2><p>Get answers to the first three questions before you commit: <strong>Will it fit? What might it cost? What could it save?</strong></p></div>
-          <div className="ss-steps">
-            <article className="ss-step"><span className="ss-step-number">01</span><div className="ss-step-icon"><MapPin size={21} /></div><h3>Map your roof</h3><p>Search for your address and draw the usable roof area on satellite imagery.</p><span className="ss-step-foot">A first-pass fit check</span></article>
-            <article className="ss-step"><span className="ss-step-number">02</span><div className="ss-step-icon"><Calculator size={21} /></div><h3>See your estimate</h3><p>Use your bill or units to explore system size, generation and an indicative cost range.</p><span className="ss-step-foot">Assumptions are visible</span></article>
-            <article className="ss-step"><span className="ss-step-number">03</span><div className="ss-step-icon"><BadgeCheck size={21} /></div><h3>Plan a site visit</h3><p>When you’re ready, share your details so an advisor can help with the next step.</p><span className="ss-step-foot">You choose when to connect</span></article>
-          </div>
+      <section className="s2-marquee" aria-label="SolarSense planning tools">
+        <div className="s2-marquee-track"><span>ROOF MAPPING <Sun size={15} /></span><span>USAGE-BASED PLANS <Sun size={15} /></span><span>CLEAR COST RANGES <Sun size={15} /></span><span>NO-PRESSURE EXPLORATION <Sun size={15} /></span><span>ROOF MAPPING <Sun size={15} /></span><span>USAGE-BASED PLANS <Sun size={15} /></span></div>
+      </section>
+
+      <section className="s2-intro" id="how-it-works">
+        <div className="s2-wrap s2-intro-grid">
+          <div className="s2-section-mark"><span>01</span><i /></div>
+          <div><div className="s2-eyebrow">A BETTER PLACE TO BEGIN</div><h2>Good decisions start<br />with <em>good information.</em></h2></div>
+          <p>Solar can feel like a big decision. SolarSense helps you get oriented first—with a roof fit check, a usage-led estimate and clear notes on what still needs to be confirmed.</p>
         </div>
       </section>
 
-      <section className="ss-calculator-band">
-        <div className="ss-wrap ss-calculator-grid">
-          <div><span className="ss-overline ss-overline-light">A QUICK FIRST LOOK</span><h2>Start with your electricity bill.</h2><p>Give us a rough monthly amount. We’ll use it to prefill your solar estimate so you can see how the planning flow works.</p><div className="ss-calc-foot"><ShieldCheck size={16} /> This is an indicative estimate, not an installation quote.</div></div>
-          <form className="ss-bill-card" onSubmit={(event) => { event.preventDefault(); startEstimate(true); }}>
+      <section className="s2-process" id="s2-process">
+        <div className="s2-wrap">
+          <div className="s2-section-heading"><div><div className="s2-eyebrow">THREE STEPS, AT YOUR PACE</div><h2>From roof to<br /><em>real next steps.</em></h2></div><p>Start with a few details. You can explore the estimate without booking a call or sharing your contact information.</p></div>
+          <div className="s2-steps">
+            {steps.map(({ number, title, text }, index) => <article className="s2-step" key={number}><div className="s2-step-top"><span>{number}</span><div className="s2-step-icon">{index === 0 ? <MapPin /> : index === 1 ? <Sun /> : <ShieldCheck />}</div></div><h3>{title}</h3><p>{text}</p><div className="s2-step-line"><i style={{ '--step-progress': `${(index + 1) * 33}%` }} /></div></article>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="s2-bill">
+        <div className="s2-wrap s2-bill-grid">
+          <div className="s2-bill-copy"><div className="s2-eyebrow s2-eyebrow-light">START WITH WHAT YOU KNOW</div><h2>Your electricity bill<br />is a <em>good first clue.</em></h2><p>Enter a rough monthly amount and we’ll use it to prefill the solar planner. You can adjust the details as you go.</p><div className="s2-bill-trust"><span><Check size={15} /> Quick estimate</span><span><Check size={15} /> Editable assumptions</span></div></div>
+          <form className="s2-bill-card" onSubmit={(event) => { event.preventDefault(); startEstimate(true); }}>
+            <div className="s2-bill-card-head"><span>YOUR STARTING POINT</span><span className="s2-card-sun"><Sun size={17} /></span></div>
             <label htmlFor="monthly-bill">Average monthly electricity bill</label>
-            <div className="ss-bill-input"><span>₹</span><input id="monthly-bill" type="number" min="100" step="100" value={bill} onChange={(event) => setBill(event.target.value)} aria-describedby="bill-hint" /><small>/ month</small></div>
-            <p id="bill-hint">A rough amount is fine. You can change it in the calculator.</p>
-            <button type="submit" className="ss-button ss-button-lime">Calculate my solar plan <ArrowRight size={17} /></button>
-            <div className="ss-bill-assumption">Preview assumes ₹8 per unit for a quick starting point.</div>
+            <div className="s2-bill-input"><span>₹</span><input id="monthly-bill" type="number" min="100" step="100" value={bill} onChange={(event) => setBill(event.target.value)} aria-describedby="bill-hint" /><small>per month</small></div>
+            <p id="bill-hint">A rough amount is fine. You can change it later.</p>
+            <button type="submit" className="s2-button s2-button-dark">Explore my solar plan <ArrowRight size={17} /></button>
+            <div className="s2-bill-foot"><CircleHelp size={14} /> Uses ₹8 per unit as a starting assumption.</div>
           </form>
+          <div className="s2-bill-decoration" aria-hidden="true"><span /><span /><span /></div>
         </div>
       </section>
 
-      <section className="ss-services-section">
-        <div className="ss-wrap">
-          <div className="ss-section-row"><div><span className="ss-overline">SOLAR FOR DIFFERENT NEEDS</span><h2>Built around the way<br className="desktop-only" /> you use energy.</h2></div><button type="button" className="ss-outline-button" onClick={onExploreBrands}>Explore equipment <ArrowUpRight size={16} /></button></div>
-          <div className="ss-services-grid">{services.map(({ icon: Icon, title, text }) => <article className="ss-service-card" key={title}><span className="ss-service-icon"><Icon size={20} /></span><h3>{title}</h3><p>{text}</p><button type="button" onClick={() => startEstimate()} aria-label={`Start an estimate for ${title}`}>Explore this option <ArrowRight size={15} /></button></article>)}</div>
+      <section className="s2-needs">
+        <div className="s2-wrap">
+          <div className="s2-needs-heading"><div><div className="s2-eyebrow">ONE TOOL, DIFFERENT ENERGY NEEDS</div><h2>Make the plan<br />fit <em>your world.</em></h2></div><button type="button" className="s2-outline-button" onClick={onExploreBrands}>Explore equipment <ArrowUpRight size={16} /></button></div>
+          <div className="s2-needs-list">{services.map(({ icon: Icon, number, title, text }) => <article className="s2-need" key={number}><span className="s2-need-number">{number}</span><div className="s2-need-icon"><Icon size={22} /></div><div className="s2-need-copy"><h3>{title}</h3><p>{text}</p></div><button type="button" onClick={() => startEstimate()} aria-label={`Start an estimate: ${title}`}><ArrowUpRight size={20} /></button></article>)}</div>
         </div>
       </section>
 
-      <section className="ss-clarity-section"><div className="ss-wrap ss-clarity-grid"><div className="ss-clarity-visual"><div className="ss-clarity-card"><span className="ss-overline">A NOTE ON ESTIMATES</span><div className="ss-clarity-rule" /><div className="ss-clarity-row"><span>Planning estimate</span><span className="ss-estimate-pill">Indicative</span></div><div className="ss-clarity-row"><span>Final system design</span><span>After site survey</span></div><div className="ss-clarity-row"><span>Subsidy eligibility</span><span>Confirm current rules</span></div><div className="ss-clarity-foot"><ShieldCheck size={16} /> Clear inputs make a better conversation.</div></div></div><div className="ss-clarity-copy"><span className="ss-overline">STRAIGHT ANSWERS, NO SURPRISES</span><h2>Useful estimates.<br /><em>Honest assumptions.</em></h2><p>Solar output, project cost and subsidy eligibility vary by location and property. We show a range for early planning and explain what needs to be checked on site.</p><ul><li><Check size={16} /> See how your usage shapes system size</li><li><Check size={16} /> Understand which assumptions affect savings</li><li><Check size={16} /> Confirm final numbers with a site assessment</li></ul><button className="ss-text-link ss-link-green" type="button" onClick={() => startEstimate()}>Build my estimate <ArrowRight size={16} /></button></div></div></section>
+      <section className="s2-honesty">
+        <div className="s2-wrap s2-honesty-grid">
+          <div className="s2-honesty-visual"><div className="s2-honesty-top"><span><i /> ESTIMATE NOTES</span><span>01 / 03</span></div><div className="s2-honesty-title">Clear about<br />what we know.</div><div className="s2-honesty-row"><span>System sizing</span><b>Based on your usage</b></div><div className="s2-honesty-row"><span>Project cost</span><b className="s2-honesty-range">Indicative range</b></div><div className="s2-honesty-row"><span>Final design</span><b>Confirm on site</b></div><div className="s2-honesty-foot"><ShieldCheck size={17} /> Early planning estimate · not an installation quote</div><div className="s2-honesty-orbit" /></div>
+          <div className="s2-honesty-copy"><div className="s2-section-mark"><span>02</span><i /></div><div className="s2-eyebrow">NO MAGIC NUMBERS</div><h2>Useful estimates.<br /><em>Honest assumptions.</em></h2><p>Roof conditions, local sunlight, equipment and current rules all affect a final solar design. We’ll help you explore an early range and show what a site survey still needs to check.</p><ul><li><Check size={16} /> See how your energy use shapes system size</li><li><Check size={16} /> Review the assumptions behind your estimate</li><li><Check size={16} /> Know what needs an on-site confirmation</li></ul><button className="s2-inline-link" type="button" onClick={() => startEstimate()}>Build an estimate <ArrowRight size={16} /></button></div>
+        </div>
+      </section>
 
-      <section className="ss-faq-section"><div className="ss-wrap ss-faq-grid"><div><span className="ss-overline">GOOD TO KNOW</span><h2>Questions before<br />you get started?</h2><p>Here’s what to expect from an early solar plan.</p><button className="ss-outline-button" type="button" onClick={() => startEstimate()}>Try the solar planner <ArrowRight size={16} /></button></div><div className="ss-faq-list">{faqs.map(([question, answer], index) => <article className={`ss-faq-item ${faqOpen === index ? 'is-open' : ''}`} key={question}><button type="button" aria-expanded={faqOpen === index} onClick={() => setFaqOpen(faqOpen === index ? -1 : index)}><span>{question}</span><ChevronDown size={18} /></button>{faqOpen === index && <p>{answer}</p>}</article>)}</div></div></section>
+      <section className="s2-faq">
+        <div className="s2-wrap s2-faq-grid"><div><div className="s2-section-mark"><span>03</span><i /></div><div className="s2-eyebrow">GOOD TO KNOW</div><h2>Questions before<br />you get <em>started?</em></h2><p>Here’s what to expect from an early solar plan.</p><button className="s2-outline-button" type="button" onClick={() => startEstimate()}>Try the solar planner <ArrowRight size={16} /></button></div><div className="s2-faq-list">{faqs.map(([question, answer], index) => <article className={`s2-faq-item ${faqOpen === index ? 'is-open' : ''}`} key={question}><button type="button" aria-expanded={faqOpen === index} onClick={() => setFaqOpen(faqOpen === index ? -1 : index)}><span>{question}</span><ChevronDown size={19} /></button>{faqOpen === index && <p>{answer}</p>}</article>)}</div></div>
+      </section>
 
-      <section className="ss-last-cta"><div className="ss-wrap ss-last-cta-inner"><div><span className="ss-overline ss-overline-light">YOUR NEXT STEP CAN BE A SMALL ONE</span><h2>See what solar could look like for you.</h2><p>Explore a plan at your own pace. No phone call required to get started.</p></div><button className="ss-button ss-button-lime" onClick={() => startEstimate()} type="button">Start my roof check <ArrowRight size={17} /></button></div></section>
+      <section className="s2-final"><div className="s2-wrap s2-final-inner"><div className="s2-final-ornament"><Sun size={26} /></div><div className="s2-eyebrow s2-eyebrow-light">YOUR NEXT STEP CAN BE A SMALL ONE</div><h2>Let’s see what your<br />roof can <em>do.</em></h2><p>Explore a solar plan at your own pace. No phone call required to get started.</p><button className="s2-button s2-button-lime" onClick={() => startEstimate()} type="button">Start my roof check <ArrowRight size={17} /></button></div></section>
     </main>
   );
 }

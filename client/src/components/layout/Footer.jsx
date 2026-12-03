@@ -1,121 +1,25 @@
 import React from 'react';
-import { Sun, Heart, ShieldCheck, HelpCircle, ExternalLink, Leaf } from 'lucide-react';
+import { ArrowRight, Leaf, ShieldCheck, Sun } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import NewsletterSignup from '../community/NewsletterSignup';
 
 export default function Footer({ onNavigate }) {
   const { t } = useLanguage();
+  const go = (page) => onNavigate?.(page);
 
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-12 pb-8 border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-          {/* Col 1: Platform info */}
-          <div className="md:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white shadow-md">
-                <Sun className="w-5 h-5" />
-              </div>
-              <span className="text-xl font-bold text-white tracking-tight">
-                Solar<span className="text-emerald-400">Sense</span>
-              </span>
-            </div>
-            <p className="text-sm text-slate-400 max-w-md leading-relaxed">
-              {t('footerDesc')}
-            </p>
-            <div className="flex items-center gap-4 text-xs text-slate-400 pt-2">
-              <span className="flex items-center gap-1.5 text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-800/60">
-                <Leaf className="w-3.5 h-3.5" /> {t('cleanEnergyTag')}
-              </span>
-              <span className="flex items-center gap-1.5 text-slate-400">
-                <ShieldCheck className="w-3.5 h-3.5 text-teal-400" /> {t('freeSelfService')}
-              </span>
-            </div>
-          </div>
-
-          {/* Col 2: Navigation */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-100 mb-4">
-              {t('workflowTitle')}
-            </h4>
-            <ul className="space-y-2.5 text-sm text-slate-400">
-              <li>
-                <button onClick={() => onNavigate && onNavigate('brands')} className="text-amber-400 hover:text-amber-300 font-semibold transition-colors flex items-center gap-1.5">
-                  ★ {t('topBrands')}
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onNavigate && onNavigate('estimate')} className="hover:text-emerald-400 transition-colors">
-                  1. {t('step1Name')}
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onNavigate && onNavigate('estimate')} className="hover:text-emerald-400 transition-colors">
-                  2. {t('step2Name')}
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onNavigate && onNavigate('estimate')} className="hover:text-emerald-400 transition-colors">
-                  3. {t('step3Name')}
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onNavigate && onNavigate('estimate')} className="hover:text-emerald-400 transition-colors">
-                  4. {t('step4Name')}
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onNavigate && onNavigate('estimate')} className="hover:text-emerald-400 transition-colors">
-                  5. {t('step5Name')}
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 3: Key Constants & Technical Assumptions */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-100 mb-4">
-              {t('assumptionsTitle')}
-            </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
-              <li className="flex justify-between py-1 border-b border-slate-800">
-                <span>{t('irradianceAssumption')}</span>
-                <span className="font-semibold text-slate-200">1,650 kWh/kW/yr</span>
-              </li>
-              <li className="flex justify-between py-1 border-b border-slate-800">
-                <span>{t('prAssumption')}</span>
-                <span className="font-semibold text-slate-200">80.0%</span>
-              </li>
-              <li className="flex justify-between py-1 border-b border-slate-800">
-                <span>{t('panelFootprintAssumption')}</span>
-                <span className="font-semibold text-slate-200">~1.9 m² / panel</span>
-              </li>
-              <li className="flex justify-between py-1 border-b border-slate-800">
-                <span>{t('turnkeyAssumption')}</span>
-                <span className="font-semibold text-slate-200">₹45k - ₹65k / kW</span>
-              </li>
-              <li className="flex justify-between py-1">
-                <span>{t('escalationAssumption')}</span>
-                <span className="font-semibold text-slate-200">4.0% / yr</span>
-              </li>
-            </ul>
-          </div>
+    <footer className="s2-footer">
+      <div className="s2-page-wrap">
+        <div className="s2-footer-top"><div className="s2-footer-brand"><button type="button" className="s2-footer-logo" onClick={() => go('home')} aria-label="SolarSense home"><span><Sun size={20} /></span><b>Solar<span>Sense</span></b></button><p>{t('footerDesc')}</p><div className="s2-footer-tags"><span><Leaf size={14} /> {t('cleanEnergyTag')}</span><span><ShieldCheck size={14} /> {t('freeSelfService')}</span></div></div><NewsletterSignup /></div>
+        <div className="s2-footer-columns">
+          <div><h3>Explore</h3><button type="button" onClick={() => go('about')}>About SolarSense</button><button type="button" onClick={() => go('studies')}>Planning examples</button><button type="button" onClick={() => go('brands')}>{t('topBrands')}</button><button type="button" onClick={() => go('estimate')}>Solar estimate</button></div>
+          <div><h3>Planning tools</h3><button type="button" onClick={() => go('estimate')}>Map a roof</button><button type="button" onClick={() => go('estimate')}>Size a system</button><button type="button" onClick={() => go('estimate')}>Compare panel options</button><button type="button" onClick={() => go('report')}>View a saved report</button></div>
+          <div><h3>Get in touch</h3><p>Have a question about your property or solar planning?</p><button className="s2-footer-contact" type="button" onClick={() => go('contact')}>Use the contact form <ArrowRight size={15} /></button><small>No public email or social links have been configured yet.</small></div>
         </div>
-
-        {/* Bottom Disclaimer & Copyright */}
-        <div className="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>
-            © {new Date().getFullYear()} SolarSense. {t('disclaimer')}
-          </p>
-          <div className="flex items-center gap-2">
-            <span>Powered by</span>
-            <span className="font-semibold text-emerald-400">Leaflet (Esri World Imagery) + Turf.js + Groq AI</span>
-          </div>
-        </div>
-        <p className="mt-5 text-center text-[11px] text-slate-500">
-          Designed and developed by <a href="https://labs.theangaarbatch.in/" target="_blank" rel="noreferrer" className="font-semibold text-emerald-400 hover:text-emerald-300">The Angaar Labs</a>
-        </p>
+        <div className="s2-footer-assumptions"><div><span className="s2-page-eyebrow">PLANNING ASSUMPTIONS</span><p>1,650 kWh/kW/year irradiance · 80% performance ratio · ₹45k–₹65k/kW indicative turnkey range</p></div><span>Confirm all figures with a qualified installer and current official guidance.</span></div>
+        <div className="s2-footer-bottom"><p>© {new Date().getFullYear()} SolarSense. {t('disclaimer')}</p><div><button type="button" onClick={() => go('about')}>About</button><button type="button" onClick={() => go('contact')}>Contact</button><span>Planning estimates are not installation quotes.</span></div></div>
+        <p className="s2-footer-credit">Designed and developed by <a href="https://labs.theangaarbatch.in/" target="_blank" rel="noreferrer">The Angaar Labs</a></p>
       </div>
     </footer>
   );
 }
-

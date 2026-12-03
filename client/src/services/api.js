@@ -29,6 +29,11 @@ export const authAPI = {
   createUser: async (user) => (await authClient.post('/admin/users', user)).data,
 };
 
+export const communityAPI = {
+  submitEnquiry: async (details) => (await client.post('/community/enquiries', details)).data,
+  subscribe: async (email) => (await client.post('/community/newsletter', { email })).data,
+};
+
 export const solarAPI = {
   // Step 1: Process consumption & presets
   processConsumption: async (data) => {
