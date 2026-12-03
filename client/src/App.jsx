@@ -41,7 +41,7 @@ function LoadingWorkspace() {
 
 function AccessDenied({ currentRole, onContinue }) {
   return (
-    <main className="min-h-[70vh] grid place-items-center bg-[#f5f7f1] px-4 py-12">
+    <main className="min-h-[70vh] grid place-items-center bg-[#E0F2FE] px-4 py-12">
       <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xl shadow-slate-900/5">
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-amber-50 text-amber-800"><ShieldAlert size={22} /></span>
         <h1 className="mt-5 text-xl font-semibold text-slate-900">This workspace isn’t available to your role</h1>
@@ -82,7 +82,7 @@ function AppContent() {
   const ownWorkspace = getWorkspaceForRole(user?.role);
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900 selection:bg-emerald-500 selection:text-white">
+    <div className="flex min-h-screen flex-col bg-[#E0F2FE] font-sans text-slate-900 selection:bg-emerald-500 selection:text-white">
       {!isPrivatePage && <Navbar activePage={activePage} setActivePage={navigateTo} />}
       <div className="flex-1">
         {activePage === 'home' && <Home onStartEstimate={() => navigateTo('estimate')} onExploreBrands={() => navigateTo('brands')} />}
