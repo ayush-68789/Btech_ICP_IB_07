@@ -52,6 +52,7 @@ export default function Navbar({ activePage, setActivePage }) {
     { key: 'brands', label: t('navBrands'), icon: Award, active: activePage === 'brands', action: () => go('brands') },
     { key: 'how-it-works', label: t('howItWorks'), icon: Compass, active: false, action: goHowItWorks },
     { key: 'about', label: 'About', icon: Info, active: activePage === 'about', action: () => go('about') },
+    { key: 'studies', label: 'Studies', icon: FileText, active: activePage === 'studies' || activePage === 'study', action: () => go('studies') },
     { key: 'contact', label: 'Contact', icon: Mail, active: activePage === 'contact', action: () => go('contact') },
     ...(!user ? [{ key: 'portal', label: 'Sign in / Register', icon: LockKeyhole, active: isPortalActive, action: () => go('login') }] : []),
   ];
