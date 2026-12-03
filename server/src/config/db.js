@@ -5,6 +5,8 @@ let memoryStore = {
   reports: [],
   installers: [],
   quotes: [],
+  enquiries: [],
+  newsletterSubscribers: [],
   users: []
 };
 

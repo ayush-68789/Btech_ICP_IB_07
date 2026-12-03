@@ -14,6 +14,7 @@ const assistantRoutes = require('./routes/assistant.routes');
 const { getDatabaseStatus } = require('./config/db');
 const authRoutes = require('./routes/auth.routes');
 const adminRoutes = require('./routes/admin.routes');
+const communityRoutes = require('./routes/community.routes');
 const errorHandler = require('./middleware/errorHandler');
 const HttpError = require('./utils/HttpError');
 const { isTrustedOrigin } = require('./security/origins');
@@ -112,6 +113,7 @@ app.get('/api/health', (req, res) => {
 // API Routes
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/admin', adminRoutes);
+app.use('/api/community', communityRoutes);
 app.use('/api/solar', solarRoutes);
 app.use('/api/financial', financialRoutes);
 app.use('/api/reports', reportRoutes);
