@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Award,
   Star,
@@ -280,6 +281,22 @@ export default function TopBrands({ onStartEstimate }) {
     pincode: '',
     systemKW: '3.0'
   });
+
+  useEffect(() => {
+    if (!isQuoteModalOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setIsQuoteModalOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [isQuoteModalOpen]);
 
   const filteredBrands = TOP_SOLAR_BRANDS.filter(brand => {
     if (activeFilter === 'all') return true;
@@ -679,12 +696,23 @@ export default function TopBrands({ onStartEstimate }) {
       </section>
 
       {/* 5. Request Quote / Site Inspection Modal */}
-      {isQuoteModalOpen && selectedBrandForQuote && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      {isQuoteModalOpen && selectedBrandForQuote && createPortal(
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto overscroll-contain p-4 bg-slate-900/70 backdrop-blur-sm"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsQuoteModalOpen(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="quote-dialog-title"
+            className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8 animate-fade-in"
+          >
             <button
               onClick={() => setIsQuoteModalOpen(false)}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors"
+              aria-label="Close quote request"
+              className="sticky top-0 z-10 float-right -mr-1 -mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-slate-200"
             >
               <X className="w-4 h-4" />
             </button>
@@ -705,7 +733,7 @@ export default function TopBrands({ onStartEstimate }) {
                   <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
                     Official EPC Lead Connect
                   </span>
-                  <h3 className="text-xl font-black text-slate-900 mt-0.5">
+                  <h3 id="quote-dialog-title" className="text-xl font-black text-slate-900 mt-0.5">
                     {t('quoteModalTitle')} {selectedBrandForQuote.name}
                   </h3>
                   <p className="text-xs text-slate-500 mt-1">
@@ -776,7 +804,8 @@ export default function TopBrands({ onStartEstimate }) {
               </form>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

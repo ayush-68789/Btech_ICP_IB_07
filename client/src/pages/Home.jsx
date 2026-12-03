@@ -46,17 +46,13 @@ function RoofIllustration() {
 }
 
 export default function Home({ onStartEstimate, onExploreBrands }) {
-  const { resetFlow, recalculateFromConsumption } = useEstimation();
+  const { resetFlow } = useEstimation();
   const [bill, setBill] = useState('3000');
   const [faqOpen, setFaqOpen] = useState(0);
 
-  const startEstimate = async (withBill = false) => {
+  const startEstimate = (withBill = false) => {
     resetFlow();
-    if (withBill) {
-      const monthlyUnits = Math.max(1, Math.round((Number(bill) || 3000) / 8));
-      await recalculateFromConsumption('monthly_units', monthlyUnits, 8);
-    }
-    onStartEstimate();
+    onStartEstimate(withBill ? Math.max(100, Number(bill) || 3000) : null);
   };
 
   return (

@@ -1,10 +1,27 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Share2, Copy, Check, MessageSquare, Mail, Sun, Sparkles, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 export default function ShareModal({ isOpen, onClose, systemKW = 2.0, annualSavings = 25000, subsidy = 60000, paybackYears = '4.5' }) {
   const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -28,13 +45,25 @@ export default function ShareModal({ isOpen, onClose, systemKW = 2.0, annualSavi
     window.location.href = `mailto:?subject=${subject}&body=${body}`;
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full border border-slate-200 shadow-2xl relative">
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto overscroll-contain p-4 bg-slate-900/60 backdrop-blur-sm"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="share-report-dialog-title"
+        className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8 animate-fade-in"
+      >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+          type="button"
+          aria-label="Close share report dialog"
+          className="sticky top-0 z-10 float-right -mr-1 -mt-1 rounded-full bg-white p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
         >
           <X className="w-5 h-5" />
         </button>
@@ -45,7 +74,7 @@ export default function ShareModal({ isOpen, onClose, systemKW = 2.0, annualSavi
             <Share2 className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-xl font-black text-slate-900 tracking-tight">
+            <h3 id="share-report-dialog-title" className="text-xl font-black text-slate-900 tracking-tight">
               Share Feasibility Report
             </h3>
             <p className="text-xs text-slate-500">
@@ -128,6 +157,7 @@ export default function ShareModal({ isOpen, onClose, systemKW = 2.0, annualSavi
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

@@ -38,9 +38,9 @@ export default {
           700: '#15803D',
         },
         sky: {
-          50: '#E0F2FE',
-          100: '#CDEBFA',
-          200: '#A9DCF3',
+          50: '#F0F9FF',
+          100: '#E0F2FE',
+          200: '#BAE6FD',
           300: '#77C4E8',
         },
         solar: {

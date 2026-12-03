@@ -166,7 +166,7 @@ export default function RoofMap({ onAreaCalculated, initialArea = 0 }) {
 
       const markerHtml = `
         <div style="
-          background: ${isFirst ? '#10b981' : isLast ? '#06b6d4' : '#0f172a'};
+          background: ${isFirst ? 'var(--brand-success)' : isLast ? 'var(--brand-sun)' : 'var(--brand-primary)'};
           color: white;
           width: 22px;
           height: 22px;
@@ -199,10 +199,10 @@ export default function RoofMap({ onAreaCalculated, initialArea = 0 }) {
 
     if (points.length >= 3) {
       const poly = L.polygon(latLngs, {
-        color: '#10b981',
+        color: 'var(--brand-primary)',
         weight: 3,
         opacity: 0.9,
-        fillColor: '#10b981',
+        fillColor: 'var(--brand-primary)',
         fillOpacity: 0.35,
         dashArray: '4, 6'
       });
@@ -210,7 +210,7 @@ export default function RoofMap({ onAreaCalculated, initialArea = 0 }) {
       computeAndBroadcastArea(points);
     } else if (points.length === 2) {
       const line = L.polyline(latLngs, {
-        color: '#10b981',
+        color: 'var(--brand-primary)',
         weight: 3,
         dashArray: '4, 4'
       });
@@ -403,11 +403,11 @@ export default function RoofMap({ onAreaCalculated, initialArea = 0 }) {
           const gpsIcon = L.divIcon({
             html: `
               <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
-                <div style="background:#059669;color:white;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px rgba(5,150,105,0.5);border:2px solid white;display:flex;align-items:center;gap:6px;">
-                  <span style="display:inline-block;width:8px;height:8px;background:#34d399;border-radius:50%;box-shadow:0 0 8px #34d399;"></span>
+                <div style="background:var(--brand-primary);color:white;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px rgba(11,61,46,0.5);border:2px solid white;display:flex;align-items:center;gap:6px;">
+                  <span style="display:inline-block;width:8px;height:8px;background:var(--brand-success);border-radius:50%;box-shadow:0 0 8px var(--brand-success);"></span>
                   <span>📍 Your Location</span>
                 </div>
-                <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #059669;"></div>
+                <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--brand-primary);"></div>
               </div>
             `,
             className: 'gps-user-marker',
@@ -573,10 +573,10 @@ export default function RoofMap({ onAreaCalculated, initialArea = 0 }) {
 
         const pinHtml = `
           <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
-            <div style="background:#0f766e;color:white;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px rgba(15,118,110,0.5);border:2px solid white;display:flex;align-items:center;gap:6px;">
+            <div style="background:var(--brand-primary);color:white;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px rgba(11,61,46,0.5);border:2px solid white;display:flex;align-items:center;gap:6px;">
               <span>📍</span> <span>${foundLabel.length > 36 ? foundLabel.slice(0, 36) + '...' : foundLabel}</span>
             </div>
-            <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid #0f766e;"></div>
+            <div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--brand-primary);"></div>
           </div>
         `;
         const pinIcon = L.divIcon({

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { useEstimation } from '../context/EstimationContext';
 import StepWizardBar from '../components/layout/StepWizardBar';
 import ConsumptionInput from '../components/consumption/ConsumptionInput';
@@ -10,6 +10,26 @@ import ReportDashboard from '../components/report/ReportDashboard';
 
 export default function Estimate() {
   const { currentStep } = useEstimation();
+
+  useLayoutEffect(() => {
+    const scrollToTopImmediately = () => {
+      const root = document.scrollingElement;
+      const html = document.documentElement;
+      const previousScrollBehavior = html.style.scrollBehavior;
+
+      // The app enables smooth scrolling globally. Disable it for this reset so
+      // the long report cannot leave the wizard viewport mid-scroll.
+      html.style.scrollBehavior = 'auto';
+      if (root) root.scrollTop = 0;
+      document.body.scrollTop = 0;
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      html.style.scrollBehavior = previousScrollBehavior;
+    };
+
+    scrollToTopImmediately();
+    const frameId = window.requestAnimationFrame(scrollToTopImmediately);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [currentStep]);
 
   return (
     <div className="min-h-screen bg-[#E0F2FE] flex flex-col">

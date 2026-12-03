@@ -8,7 +8,7 @@ const registerSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email,
   password: z.string()
-    .min(12, 'Password must be at least 12 characters.')
+    .min(8, 'Password must be at least 8 characters.')
     .max(72, 'Password must not exceed bcrypt’s 72-byte limit.')
     .refine((value) => Buffer.byteLength(value, 'utf8') <= 72, 'Password must not exceed bcrypt’s 72-byte limit.'),
 }).strict();
@@ -16,7 +16,7 @@ const createUserSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email,
   password: z.string()
-    .min(12, 'Password must be at least 12 characters.')
+    .min(8, 'Password must be at least 8 characters.')
     .max(72, 'Password must not exceed bcrypt’s 72-byte limit.')
     .refine((value) => Buffer.byteLength(value, 'utf8') <= 72, 'Password must not exceed bcrypt’s 72-byte limit.'),
   role: z.enum(['ADMIN', 'SALES']),

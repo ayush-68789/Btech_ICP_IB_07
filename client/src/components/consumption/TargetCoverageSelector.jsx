@@ -122,7 +122,7 @@ export default function TargetCoverageSelector() {
               </div>
               <div className="flex justify-between items-center text-sm pt-2 border-t border-dashed border-slate-200">
                 <span className="text-slate-600 font-semibold">Annual Savings:</span>
-                <span className="font-black text-emerald-600">{formatINR(partialOption.annualSav)}/yr</span>
+                <span className="font-black text-success-600">{formatINR(partialOption.annualSav)}/yr</span>
               </div>
             </div>
           </div>
@@ -192,7 +192,7 @@ export default function TargetCoverageSelector() {
               </div>
               <div className="flex justify-between items-center text-sm pt-2 border-t border-dashed border-slate-200">
                 <span className="text-slate-600 font-semibold">Annual Savings:</span>
-                <span className="font-black text-emerald-600">{formatINR(fullOption.annualSav)}/yr</span>
+                <span className="font-black text-success-600">{formatINR(fullOption.annualSav)}/yr</span>
               </div>
             </div>
           </div>
@@ -280,7 +280,7 @@ export default function TargetCoverageSelector() {
               </div>
               <div className="flex justify-between items-center text-sm pt-2 border-t border-dashed border-slate-200">
                 <span className="text-slate-600 font-semibold">Annual Savings:</span>
-                <span className="font-black text-emerald-600">{formatINR(customOption.annualSav)}/yr</span>
+                <span className="font-black text-success-600">{formatINR(customOption.annualSav)}/yr</span>
               </div>
             </div>
           </div>

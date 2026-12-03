@@ -110,6 +110,23 @@ describe('Authentication and authorization foundation', () => {
     assert.equal(adminResponse.status, 501, 'Admin passes authorization; settings are intentionally deferred');
   });
 
+  it('requires a session for solar planning, reports, installers, financial, and assistant APIs', async () => {
+    const attempts = [
+      request(APP).get('/api/solar/panels'),
+      request(APP).post('/api/solar/sizing').send({}),
+      request(APP).get('/api/reports'),
+      request(APP).get('/api/installers'),
+      request(APP).post('/api/financial/calculate').send({}),
+      request(APP).post('/api/assistant/chat').send({}),
+    ];
+
+    const responses = await Promise.all(attempts);
+    for (const response of responses) {
+      assert.equal(response.status, 401, response.text);
+      assert.equal(response.body.error.code, 'UNAUTHENTICATED');
+    }
+  });
+
   it('rejects invalid credentials and inactive accounts without issuing a cookie', async () => {
     const unknown = await login('missing@example.com', PASSWORD, '198.51.100.13');
     assert.equal(unknown.status, 401);

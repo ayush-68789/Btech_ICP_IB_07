@@ -3,6 +3,33 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --brand-primary: #0B3D2E;
+    --brand-primary-rgb: 11 61 46;
+    --brand-primary-dark-rgb: 7 48 36;
+    --brand-primary-deep-rgb: 5 36 27;
+    --brand-sky: #E0F2FE;
+    --brand-sky-rgb: 224 242 254;
+    --brand-sky-soft-rgb: 240 249 255;
+    --brand-sky-border-rgb: 186 230 253;
+    --brand-sky-border: #BAE6FD;
+    --brand-text: #0F172A;
+    --brand-text-rgb: 15 23 42;
+    --brand-sun: #F59E0B;
+    --brand-sun-rgb: 245 158 11;
+    --brand-sun-light-rgb: 251 191 36;
+    --brand-sun-dark-rgb: 217 119 6;
+    --brand-surface: #FFFFFF;
+    --brand-success: #16A34A;
+    --brand-success-rgb: 22 163 74;
+    --brand-success-soft-rgb: 187 247 208;
+  }
+
+  body {
+    color: var(--brand-text);
+    background: var(--brand-surface);
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -438,3 +465,77 @@ html { scroll-padding-top:90px; }
   .s2-footer { padding-top:48px; }.s2-footer-top,.s2-footer-columns { grid-template-columns:1fr; gap:25px; }.s2-newsletter { max-width:none; }.s2-footer-columns { grid-template-columns:1fr 1fr; gap:24px 20px; }.s2-footer-columns>div:last-child { grid-column:1/-1; }.s2-footer-assumptions,.s2-footer-bottom { flex-direction:column; gap:13px; }.s2-footer-assumptions>span { align-self:flex-start; text-align:left; }.s2-footer-bottom>div { gap:12px; }
 }
 @media (prefers-reduced-motion:reduce) { .s2-study-card,.s2-need,.s2-page-button,.s2-page-text-link,.s2-newsletter svg { transition:none!important; animation:none!important; } }
+
+/* The client's SolarSense palette, applied across all marketing pages. */
+.s2-home,.s2-page-shell {
+  --s2-ink:var(--brand-text);
+  --s2-muted:#475569;
+  --s2-green:var(--brand-primary);
+  --s2-green-2:#145b43;
+  --s2-lime:var(--brand-sun);
+  --s2-paper:var(--brand-sky);
+  color:var(--brand-text);
+}
+.s2-hero,.s2-bill,.s2-final,.s2-process-section,.s2-next-study,.s2-footer { background:var(--brand-primary)!important; }
+.s2-hero:before { background:radial-gradient(ellipse at 78% 40%,rgba(245,158,11,.16),transparent 34%),linear-gradient(112deg,#0B3D2E 0%,#104a37 58%,#145b43 100%)!important; }
+.s2-hero:after,.s2-final:before,.s2-final:after { border-color:rgba(224,242,254,.18)!important; box-shadow:0 0 0 54px rgba(224,242,254,.04),0 0 0 110px rgba(224,242,254,.025)!important; }
+.s2-hero-copy h1 em,.s2-section-heading h2 em,.s2-intro h2 em,.s2-needs-heading h2 em,.s2-honesty-copy h2 em,.s2-faq h2 em,.s2-final h2 em,.s2-page-hero h1 em,.s2-page-cta h2 em,.s2-next-study em { color:var(--brand-sun)!important; }
+.s2-pulse,.s2-hero-note svg,.s2-hero-bottom>b { color:var(--brand-sun)!important; background-color:var(--brand-sun)!important; box-shadow:0 0 0 5px rgba(245,158,11,.15); }
+.s2-button-lime,.s2-page-button { color:var(--brand-text)!important; background:var(--brand-sun)!important; box-shadow:0 8px 24px rgba(245,158,11,.2)!important; }
+.s2-button-lime:hover,.s2-page-button:hover { background:#fbbf24!important; }
+.s2-hero-link svg,.s2-bill-trust svg,.s2-card-sun,.s2-final-ornament { color:var(--brand-sun)!important; }
+.s2-hero-bottom { border-color:rgba(224,242,254,.24)!important; color:#d8eaf2!important; }
+.s2-hero-bottom>b { box-shadow:none!important; }
+.s2-marquee { color:var(--brand-text)!important; background:var(--brand-sky)!important; }
+.s2-marquee-track svg { color:var(--brand-primary)!important; }
+.s2-intro,.s2-needs,.s2-faq,.s2-about-story,.s2-team-section,.s2-studies-page .s2-page-section,.s2-contact-section { background:var(--brand-sky)!important; }
+.s2-process,.s2-values-section,.s2-honesty,.s2-page-shell { background:var(--brand-surface); }
+.s2-step-icon,.s2-need-icon,.s2-role-avatar,.s2-testimonial-empty>span { color:var(--brand-primary)!important; background:var(--brand-sky)!important; }
+.s2-step-line,.s2-step-line i { background-color:var(--brand-primary)!important; }
+.s2-need>button:hover { color:var(--brand-text)!important; background:var(--brand-sun)!important; }
+.s2-bill:before { border-color:rgba(224,242,254,.17)!important; box-shadow:0 0 0 42px rgba(224,242,254,.05),0 0 0 90px rgba(224,242,254,.025)!important; }
+.s2-bill-copy h2 em,.s2-bill-trust svg { color:var(--brand-sun)!important; }
+.s2-bill-card,.s2-contact-form,.s2-role-card,.s2-study-card,.s2-clarity-card { color:var(--brand-text); background:var(--brand-surface)!important; }
+.s2-bill-input,.s2-form-field input,.s2-form-field select,.s2-form-field textarea,.s2-form-currency { background:var(--brand-surface)!important; }
+.s2-bill-input:focus-within,.s2-form-currency:focus-within { outline-color:var(--brand-sun)!important; border-color:var(--brand-primary)!important; }
+.s2-clarity-visual,.s2-study-art,.s2-detail-art { background:linear-gradient(145deg,#E0F2FE,#b9def2)!important; }
+.s2-about-orbit { background:radial-gradient(circle at 50% 46%,#fbbf24 0,#145b43 30%,#0B3D2E 70%)!important; }
+.s2-about-sun,.s2-scene-sun,.s2-study-sun { color:#7c4a03!important; background:var(--brand-sun)!important; box-shadow:0 0 30px rgba(245,158,11,.38)!important; }
+.s2-scene { background:radial-gradient(ellipse at 51% 37%,#fbbf24 0 8%,#83a98e 8.3%,transparent 34%),linear-gradient(180deg,#145b43 0%,#8bb5c6 54%,#E0F2FE 100%)!important; }
+.s2-scene-hill-back { background:linear-gradient(145deg,#145b43,#0B3D2E)!important; }
+.s2-scene-hill-front { background:linear-gradient(145deg,#104a37,#0B3D2E)!important; }
+.s2-scene-chip>span { color:var(--brand-primary)!important; background:var(--brand-sky)!important; }
+.s2-scene-caption { color:var(--brand-text)!important; background:rgba(224,242,254,.92)!important; border-color:rgba(11,61,46,.2)!important; }
+.s2-page-hero { background:var(--brand-primary)!important; }
+.s2-page-hero:before { border-color:rgba(224,242,254,.17)!important; box-shadow:0 0 0 55px rgba(224,242,254,.04),0 0 0 115px rgba(224,242,254,.025)!important; }
+.s2-page-eyebrow,.s2-section-mark { color:var(--brand-primary)!important; }
+.s2-page-hero .s2-page-eyebrow,.s2-process-section .s2-page-eyebrow,.s2-contact-hero-grid .s2-page-eyebrow,.s2-sr-only { color:#d8eaf2!important; }
+.s2-page-eyebrow svg,.s2-page-hero .s2-page-eyebrow svg { color:var(--brand-sun)!important; }
+.s2-page-heading h2 em,.s2-about-story h2 em,.s2-process-grid h2 em,.s2-testimonials-heading h2 em { color:var(--brand-primary)!important; }
+.s2-process-grid h2 em,.s2-contact-hero-grid h1 em,.s2-next-study h2 em { color:var(--brand-sun)!important; }
+.s2-page-cta { background:var(--brand-primary)!important; }
+.s2-study-notice,.s2-detail-tools,.s2-testimonial-empty,.s2-contact-note { border-color:rgba(11,61,46,.14)!important; background:var(--brand-sky)!important; }
+.s2-study-notice>span,.s2-detail-tools svg,.s2-testimonial-empty>span { color:var(--brand-primary)!important; }
+.s2-study-art:after,.s2-detail-art:after { background:#0B3D2E!important; }
+.s2-study-roof,.s2-about-roof { background:#0B3D2E!important; }
+.s2-honesty-visual { background:linear-gradient(140deg,#145b43,#0B3D2E)!important; }
+.s2-honesty-row .s2-honesty-range { color:var(--brand-sun)!important; background:rgba(245,158,11,.18)!important; }
+.s2-honesty-foot svg,.s2-testimonial-check,.s2-about-proof svg { color:var(--brand-success)!important; }
+.s2-page-text-link,.s2-inline-link { color:var(--brand-primary)!important; }
+.s2-process-section .s2-page-text-link,.s2-next-study .s2-page-text-link { color:var(--brand-sun)!important; }
+.s2-outline-button { border-color:rgba(11,61,46,.35)!important; color:var(--brand-primary)!important; }
+.s2-outline-button:hover { background:var(--brand-sky)!important; }
+.s2-role-card small,.s2-footer-assumptions>span { color:#d0e1e8!important; }
+.s2-consent-field input { accent-color:var(--brand-primary)!important; }
+.s2-footer-logo>span { color:var(--brand-sun)!important; }
+.s2-footer-logo b span,.s2-footer-tags svg,.s2-footer-contact,.s2-footer-credit a { color:var(--brand-sun)!important; }
+.s2-footer-tags span { border-color:rgba(224,242,254,.22)!important; }
+.s2-newsletter form { border-color:rgba(224,242,254,.38)!important; }
+.s2-newsletter button { color:var(--brand-text)!important; background:var(--brand-sun)!important; }
+.s2-newsletter button:hover { background:#fbbf24!important; }
+.s2-form-status.success { color:#86efac!important; }
+.s2-button:focus-visible,.s2-page-button:focus-visible,.s2-outline-button:focus-visible,.s2-page-text-link:focus-visible,.s2-need>button:focus-visible,.s2-faq-item>button:focus-visible,.s2-hero-link:focus-visible { outline-color:var(--brand-sun)!important; }
+.s2-faq-item>button:focus-visible { outline-color:var(--brand-sun)!important; }
+.s2-contact-status.success,.s2-about-proof svg { color:var(--brand-success)!important; }
+.s2-study-card:hover { border-color:var(--brand-primary)!important; }
+.s2-form-field input:focus,.s2-form-field select:focus,.s2-form-field textarea:focus { border-color:var(--brand-primary)!important; box-shadow:0 0 0 3px rgba(11,61,46,.14)!important; }
